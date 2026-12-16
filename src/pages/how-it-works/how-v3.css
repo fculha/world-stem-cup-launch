@@ -1,0 +1,182 @@
+/* How It Works page v3 ("Institutional Premium"), production port.
+   Source: redesign/website-release/how-it-works/approved-v3/how-v3.css (frozen reference), copied verbatim below.
+   Tokens and base rules come from ../about/about-v3.css (the released About v3 port, also under .ab).
+   Every rule is limited to elements inside .hw or to hw- classes, so no other page is affected. */
+
+/* ---- Base rules the page needs that About did not (scoped) ---- */
+/* From the demo's site.css, same specificity. */
+:where(.hw) .btn-secondary:hover{background:#F1EDE5;color:var(--ink)}
+/* Undo two Tailwind preflight defaults that the demo does not have, so the approved rules render as approved:
+   pseudo-elements are content-box in the demo (tag dots, arrow), and inline SVG is inline/baseline (integrity icons).
+   SVGs that the approved rules set to display:block keep that, because those rules are more specific. */
+.hw ::before,.hw ::after{box-sizing:content-box}
+:where(.hw) svg{display:inline;vertical-align:baseline}
+/* Preflight makes buttons inherit letter-spacing; in the demo they use the browser default (normal). */
+:where(.hw) button{letter-spacing:normal}
+
+/* ---- Approved How It Works v3 rules (verbatim from the frozen reference) ---- */
+
+/* Status labels: approved structure vs details awaiting confirmation */
+.hw-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 9px;border-radius:2px;font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+.hw-tag::before{content:"";width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.hw-tag.ok{background:var(--ab-gold);color:var(--ab-navy)}
+.hw-tag.ok::before{background:var(--ab-navy)}
+.hw-tag.pend{border:1px dashed var(--ab-ink3);color:var(--ab-ink2);background:transparent}
+.hw-tag.pend::before{border:1.5px solid currentColor}
+.ab-dark .hw-tag.pend,.hw-glance .hw-tag.pend{border-color:rgba(255,255,255,.45);color:#D9DFE9}
+
+/* 1. Hero */
+.hw .hw-hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+.hw-jump{display:inline-flex;align-items:center;gap:10px;margin-top:36px;color:#fff;font:500 15px/1 var(--sans);text-decoration:none;padding:10px 0 7px;border-bottom:1px solid var(--ab-gold)}
+.hw-jump::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ab-gold);border-bottom:1.5px solid var(--ab-gold);transform:rotate(45deg) translateY(-3px)}
+.hw-jump:hover{color:var(--ab-gold)}
+.hw-glance{background:var(--ab-navy2);border:1px solid #2A3A5C;border-top:2px solid var(--ab-gold);padding:28px 32px 18px}
+.hw .hw-glance h2{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold);margin:0 0 8px}
+.hw-glance dl div{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--ab-rule-dark)}
+.hw-glance dl div:last-child{border-bottom:0}
+.hw-g-block{padding:18px 0 6px}
+.hw-g-block+.hw-g-block{border-top:1px solid var(--ab-rule-dark);margin-top:10px;padding-top:22px}
+.hw-g-title{color:#fff !important;font:600 1.15rem/1.3 var(--serif);margin:14px 0 8px}
+.hw-g-stages{list-style:none;counter-reset:st;display:grid;gap:5px}
+.hw-g-stages li{counter-increment:st;display:flex;gap:12px;color:var(--ab-on-navy);font-size:15px}
+.hw-g-stages li::before{content:"0" counter(st);font:500 11.5px/1.9 var(--mono);color:var(--ab-gold)}
+.hw-g-block dl{margin-top:8px}
+.hw-glance dt{font:500 11.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-on-navy2)}
+.hw-glance dd{color:#fff;font-size:15.5px;line-height:1.5}
+
+/* 2. The Path to Glory */
+.hw-path{background:#fff;border-top:1px solid var(--ab-line)}
+.hw-status{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ab-line);border:1px solid var(--ab-line);margin:-16px 0 56px}
+.hw .hw-status p{margin:0;background:var(--ab-ivory);padding:18px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:15px;line-height:1.55;color:var(--ab-navy)}
+.hw-fig-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.hw .hw-fig-head h3{margin:0}
+.hw-teams .ab-why-head p .hw-tag{margin-bottom:12px}
+.hw-teams .hw-pair{margin-top:0}
+.hw-box-head{padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--ab-line)}
+.hw .hw-box-head p{font-size:14.5px;line-height:1.55;margin-top:10px}
+.ab-dark .hw-int-note{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:15px;color:var(--ab-on-navy)}
+.hw-path-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.hw-map{margin:0;position:sticky;top:calc(var(--ab-top,0px) + 76px);background:var(--ab-ivory);border:1px solid var(--ab-line);padding:24px}
+.hw-rings{display:block;width:100%;height:auto}
+.hw-ring{fill:none;stroke:var(--ab-navy);stroke-opacity:.28;stroke-width:1.2;transition:stroke .3s,stroke-opacity .3s,fill .3s}
+.hw-ring.past{stroke-opacity:.55}
+.hw-ring.on{stroke:var(--ab-gold);stroke-opacity:1;stroke-width:2.4;fill:rgba(197,164,109,.12)}
+.hw-node{fill:#fff;stroke:var(--ab-navy);stroke-width:1.6;transition:fill .3s}
+.hw-node.past{fill:var(--ab-navy)}
+.hw-node.on{fill:var(--ab-gold);stroke:var(--ab-navy)}
+.hw-rl{font:500 10px var(--mono);letter-spacing:.14em;fill:var(--ab-ink3);text-anchor:middle;transition:fill .3s}
+.hw-rl.on{fill:var(--ab-gold-text);font-weight:600}
+.hw-map figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-top:16px;margin-top:8px;border-top:1px solid var(--ab-line);font-size:14.5px;color:var(--ab-ink2)}
+.hw-map figcaption span:first-child{font:500 11.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-gold-text)}
+.hw-map figcaption b{font:600 1.05rem/1.3 var(--serif);color:var(--ab-navy)}
+.hw-stages{list-style:none;border-top:2px solid var(--ab-navy)}
+.hw-stages li{border-bottom:1px solid var(--ab-line);padding:6px 0 22px 0;position:relative;transition:background .2s}
+.hw-stages li::before{content:"";position:absolute;left:-20px;top:0;bottom:0;width:3px;background:var(--ab-gold);transform:scaleY(0);transform-origin:top;transition:transform .25s}
+.hw-stages li.on::before{transform:scaleY(1)}
+.hw-stages h3{margin:0}
+.hw-stages button{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;width:100%;text-align:left;background:none;border:0;padding:16px 0 8px;cursor:pointer;color:inherit}
+.hw-snum{grid-row:span 2;font:500 11.5px/1.9 var(--mono);letter-spacing:.1em;color:var(--ab-gold-text)}
+.hw-sname{font:600 1.32rem/1.25 var(--serif);color:var(--ab-navy)}
+.hw-sscope{font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-ink3)}
+.hw-stages button:hover .hw-sname{text-decoration:underline;text-decoration-color:var(--ab-gold);text-underline-offset:4px}
+.hw-stages button[aria-pressed="true"] .hw-sscope{color:var(--ab-gold-text)}
+.hw .hw-stages p{margin-left:112px;font-size:16px;line-height:1.6}
+
+/* 3. Teams and rounds */
+.hw-teams{background:var(--ab-ivory)}
+.hw-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.hw-fig{margin:0;background:#fff;border:1px solid var(--ab-line);padding:28px 32px 30px;box-shadow:0 1px 2px rgba(16,26,50,.05)}
+.hw-fig svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 20px}
+.hw-fig figcaption{border-top:1px solid var(--ab-line);padding-top:20px}
+.hw-fig h3{font:600 1.3rem/1.25 var(--serif);color:var(--ab-navy);margin-bottom:8px}
+.hw-fig p{font-size:16px;line-height:1.6}
+.hw-big{font:600 34px var(--serif);fill:var(--ab-navy)}
+.hw .hw-src{margin-top:20px;font-size:13.5px;color:var(--ab-ink3)}
+
+/* 4. Grade-based fairness */
+.hw-grades{background:#fff;border-top:1px solid var(--ab-line)}
+.hw-grades>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.hw .hw-intro{font-size:1.15rem;line-height:1.65;margin-top:24px}
+.hw .hw-quote{margin:36px 0 0;padding:4px 0 4px 24px;border-left:2px solid var(--ab-gold);font:italic 400 1.35rem/1.5 var(--serif);color:var(--ab-navy)}
+.hw-bands-box{background:var(--ab-ivory);border:1px solid var(--ab-line);padding:28px 32px 30px}
+.hw-pick>span{display:block;font:500 11.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-ink3);margin-bottom:12px}
+.hw-pick div{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ab-line);border-radius:4px;overflow:hidden;background:#fff}
+.hw-pick button{border:0;background:#fff;padding:10px 6px;min-height:44px;font:500 14.5px/1.2 var(--sans);color:var(--ab-ink2);cursor:pointer}
+.hw-pick button+button{border-left:1px solid var(--ab-line)}
+.hw-pick button:hover{background:#F4EBDA}
+.hw-pick button[aria-pressed="true"]{background:var(--ab-navy);color:#fff}
+.hw-scale{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-bottom:2px solid var(--ab-navy)}
+.hw-scale span{text-align:center;padding:6px 0 10px;font:600 1.5rem/1 var(--serif);color:var(--ab-ink3);transition:color .2s,background .2s}
+.hw-scale span:nth-child(2){border-right:1px dashed var(--ab-gold)}
+.hw-scale span.in{color:var(--ab-navy);background:rgba(197,164,109,.12)}
+.hw-scale span.on{color:var(--ab-gold-text);box-shadow:inset 0 -4px 0 var(--ab-gold)}
+.hw-bands{list-style:none;display:grid;grid-template-columns:1fr 1fr}
+.hw-bands li{padding:18px 18px 4px;transition:background .2s}
+.hw-bands li+li{border-left:1px dashed var(--ab-gold)}
+.hw-bands li.on{background:#fff}
+.hw-bl{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-gold-text)}
+.hw-bands h3{font:600 1.35rem/1.2 var(--serif);color:var(--ab-navy);margin:10px 0 4px}
+.hw-bands p{font-size:15.5px}
+.hw .hw-band-out{margin-top:22px;padding-top:16px;border-top:1px solid var(--ab-line);font-size:15px;color:var(--ab-navy)}
+
+/* 5. Integrity and fairness */
+.hw-integrity{background:var(--ab-navy)}
+.hw-measures{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--ab-rule-dark)}
+.hw-measures li{padding:30px 28px 8px 0}
+.hw-measures li+li{padding-left:28px;border-left:1px solid var(--ab-rule-dark)}
+.hw-mnum{display:block;font:500 12px/1 var(--mono);color:var(--ab-gold);letter-spacing:.1em}
+.hw-measures svg{width:52px;height:52px;margin:20px 0 18px;color:#9FB9CE;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hw-measures h3{font:600 1.25rem/1.25 var(--serif)}
+.ab-dark .hw-measures p{font-size:15.5px;line-height:1.6;margin-top:10px}
+.ab-dark .hw-gov{margin-top:56px;padding-top:24px;border-top:1px solid var(--ab-rule-dark);font-size:15px;color:var(--ab-on-navy2);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.hw-gov a{color:#DDE3EC}
+.hw-gov a:hover{color:#fff}
+
+/* 6. Education Fund */
+.hw-fund{background:var(--ab-ivory);position:relative;overflow:hidden;border-top:3px solid var(--ab-gold)}
+.hw-fund::before{content:"";position:absolute;right:-180px;bottom:-260px;width:760px;height:760px;pointer-events:none;
+  background:repeating-radial-gradient(circle,transparent 0 47px,rgba(16,26,50,.06) 47px 48px)}
+.hw-fund .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:72px;align-items:end}
+.hw .hw-fund-p{margin-top:24px;font:400 clamp(1.25rem,2vw,1.55rem)/1.5 var(--serif);color:var(--ab-navy);max-width:34em}
+.hw-fund .ab-cta{margin-top:0}
+.hw-fund .ab-cta-note{font-size:14px;color:var(--ab-ink3)}
+.hw-fund .ab-more a{color:var(--ab-navy)}
+.hw-fund .ab-more a:hover{color:var(--ab-gold-text)}
+
+/* Responsive */
+@media (max-width:1080px){
+  .hw-measures{grid-template-columns:1fr 1fr}
+  .hw-measures li:nth-child(3){padding-left:0;border-left:0}
+  .hw-measures li:nth-child(n+3){border-top:1px solid var(--ab-rule-dark)}
+}
+@media (max-width:980px){
+  .hw .hw-hero .wrap,.hw-path-grid,.hw-grades>.wrap,.hw-fund .wrap{grid-template-columns:1fr;gap:40px}
+  .hw-map{position:static;max-width:460px}
+  .hw-status{grid-template-columns:1fr;margin-top:0}
+  .hw-pair{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hw-glance{padding:22px 20px 10px}
+  .hw-glance dl div{grid-template-columns:1fr;gap:2px}
+  .hw-map{padding:14px}
+  .hw-stages li::before{left:-12px}
+  .hw-stages button{grid-template-columns:1fr;gap:4px}
+  .hw-snum{grid-row:auto}
+  .hw .hw-stages p{margin-left:0}
+  .hw-fig{padding:20px}
+  .hw-bands-box{padding:20px}
+  .hw-pick div{grid-template-columns:1fr 1fr}
+  .hw-pick button:nth-child(3){border-left:0}
+  .hw-pick button:nth-child(n+3){border-top:1px solid var(--ab-line)}
+  .hw-bands{grid-template-columns:1fr}
+  .hw-bands li+li{border-left:0;border-top:1px dashed var(--ab-gold)}
+  .hw-measures{grid-template-columns:1fr}
+  .hw-measures li,.hw-measures li+li{padding:24px 0 16px;border-left:0}
+  .hw-measures li+li{border-top:1px solid var(--ab-rule-dark)}
+  .hw-measures svg{margin:14px 0 12px}
+  .hw-fund::before{width:480px;height:480px;right:-200px;bottom:-200px}
+  .hw-fund .ab-cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.hw *{transition:none !important}}
+/* Planned label under the Education Fund heading */
+.hw-fund h2+.hw-tag{margin:14px 0 4px}
