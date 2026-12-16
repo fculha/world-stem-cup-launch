@@ -1,0 +1,181 @@
+/* Parents & Schools page v3 styles: the approved Institutional Premium design (PO visual approval 2026-12-14 14:25 UTC).
+   The approved rules below are copied verbatim from the frozen reference
+   (redesign/website-release/parents-schools/approved-v3/ps-v3.css). Every rule is scoped under .ps.
+   Tokens and base rules come from ../about/about-v3.css; the status labels (.hw-tag) come from ../how-it-works/how-v3.css. */
+
+/* ---- Base rules the page needs (scoped to .ps) ---- */
+/* From the demo's site.css, same specificity as the About base rules. */
+:where(.ps) .btn-secondary:hover{background:#F1EDE5;color:var(--ink)}
+/* Undo Tailwind preflight defaults that the demo does not have, so the approved rules render as approved
+   (same adjustments as How It Works v3: pseudo-element box model, inline SVG, button letter-spacing).
+   SVGs that the approved rules set to display:block keep that, because those rules are more specific. */
+.ps ::before,.ps ::after{box-sizing:content-box}
+:where(.ps) svg{display:inline;vertical-align:baseline}
+:where(.ps) button{letter-spacing:normal}
+
+/* ---- Approved Parents & Schools v3 rules (verbatim from the frozen reference) ---- */
+
+.ps .ps-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:8px}
+.ps .ps-head h3{margin:0}
+.ps .ps-link{display:inline-block;margin-top:2px;font:500 14.5px/1.4 var(--sans);color:var(--ab-navy);text-decoration:none;border-bottom:1px solid var(--ab-gold);padding:10px 0 3px}
+.ps .ps-link:hover{color:var(--ab-gold-text)}
+.ps .ps-ic{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* 1. Hero */
+.ps .ps-hero .wrap{grid-template-columns:1.1fr .9fr}
+.ps-guide{background:var(--ab-navy2);border:1px solid #2A3A5C;border-top:2px solid var(--ab-gold);padding:28px 32px 14px}
+.ps .ps-guide h2{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold);margin:0 0 10px}
+.ps-guide ul{list-style:none}
+.ps-guide li+li{border-top:1px solid var(--ab-rule-dark)}
+.ps-guide a{display:grid;grid-template-columns:40px 1fr 16px;gap:12px;align-items:center;padding:18px 0;text-decoration:none;color:#fff}
+.ps-guide a::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ab-gold);border-bottom:1.5px solid var(--ab-gold);transform:rotate(45deg) translate(-2px,-2px)}
+.ps-gn{font:500 12px/1 var(--mono);color:var(--ab-gold);letter-spacing:.1em}
+.ps-guide b{display:block;font:600 1.15rem/1.3 var(--serif)}
+.ps-guide small{display:block;margin-top:4px;font-size:14px;color:var(--ab-on-navy2)}
+.ps-guide a:hover b{text-decoration:underline;text-decoration-color:var(--ab-gold);text-underline-offset:4px}
+
+/* 2. For parents */
+.ps-parents{background:#fff;border-top:1px solid var(--ab-line)}
+.ps-commit{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ab-navy)}
+.ps-commit li{display:flex;gap:24px;padding:34px 40px 34px 0;border-bottom:1px solid var(--ab-line);color:var(--ab-blue)}
+.ps-commit li:nth-child(even){padding-left:40px;padding-right:0;border-left:1px solid var(--ab-line)}
+.ps-commit h3{font:600 1.35rem/1.25 var(--serif);color:var(--ab-navy)}
+.ps .ps-commit p{font-size:16px;line-height:1.6}
+.ps .ps-contact{margin-top:40px;padding:22px 28px;background:var(--ab-ivory);border-left:3px solid var(--ab-gold);font:400 1.2rem/1.5 var(--serif);color:var(--ab-navy)}
+.ps-contact>span{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-gold-text);margin-right:12px;vertical-align:middle}
+
+/* 3. For schools */
+.ps-schools{background:var(--ab-ivory)}
+.ps-sch-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.ps-sch{list-style:none;border-top:2px solid var(--ab-navy)}
+.ps-sch li{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:24px 0;border-bottom:1px solid var(--ab-line)}
+.ps-num{font:600 1.9rem/1 var(--serif);color:var(--ab-gold)}
+.ps-sch h3{font:600 1.3rem/1.25 var(--serif);color:var(--ab-navy)}
+.ps .ps-sch p{font-size:16px;line-height:1.6}
+.ps-board-fig{margin:0;background:#fff;border:1px solid var(--ab-line);padding:28px;box-shadow:0 1px 2px rgba(16,26,50,.05)}
+.ps-board{display:block;width:100%;height:auto}
+.ps-b-frame{fill:#fff;stroke:var(--ab-navy);stroke-width:1.5}
+.ps-b-rule{stroke:var(--ab-line);stroke-width:1.2;fill:none}
+.ps-b-dot{fill:var(--ab-line)}
+.ps-b-tab{font:500 10.5px var(--mono);letter-spacing:.12em;fill:var(--ab-ink3)}
+.ps-b-tab.on{fill:var(--ab-navy);font-weight:600}
+.ps-b-under{stroke:var(--ab-gold);stroke-width:2.5}
+.ps-b-row{fill:var(--ab-ivory);stroke:var(--ab-line)}
+.ps-b-row.on{stroke:var(--ab-gold)}
+.ps-b-av{fill:#fff;stroke:var(--ab-navy);stroke-width:1.3}
+.ps-b-line{stroke:#B9BFCC;stroke-width:4;stroke-linecap:round}
+.ps-b-bar{fill:#D5DCE6}
+.ps-b-bar.on{fill:var(--ab-gold)}
+.ps-b-lab{font:500 9.5px var(--mono);letter-spacing:.16em;fill:var(--ab-ink3);text-anchor:middle}
+.ps-board-fig figcaption{margin-top:20px;padding-top:16px;border-top:1px solid var(--ab-line);font-size:14.5px;line-height:1.55;color:var(--ab-ink2)}
+.ps-board-fig figcaption b{display:block;font:600 1.1rem/1.3 var(--serif);color:var(--ab-navy);margin-bottom:4px}
+.ps-sch-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:40px}
+.ps-sch-cta>span{font-size:14.5px;color:var(--ab-ink3)}
+
+/* 4. Getting started */
+.ps-start{background:#fff;border-top:1px solid var(--ab-line)}
+.ps-roles>span{display:block;font:500 11.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-ink3);margin-bottom:12px}
+.ps-roles div{display:flex;flex-wrap:wrap;gap:8px}
+.ps-roles button{border:1px solid var(--ab-line);background:#fff;padding:10px 16px;min-height:44px;border-radius:2px;font:500 14.5px/1.2 var(--sans);color:var(--ab-ink2);cursor:pointer}
+.ps-roles button:hover{border-color:var(--ab-gold);background:#FBF8F1}
+.ps-roles button[aria-pressed="true"]{background:var(--ab-navy);border-color:var(--ab-navy);color:#fff}
+.ps-roles button[data-r]:not([data-r="all"])[aria-pressed="true"]{background:var(--ab-gold);border-color:var(--ab-gold);color:var(--ab-navy)}
+.ps-lanes-box{margin-top:32px;background:var(--ab-ivory);border:1px solid var(--ab-line);padding:20px 24px}
+.ps-lanes{display:block;width:100%;height:auto}
+.ps-lane rect{fill:transparent;transition:fill .25s}
+.ps-lane+.ps-lane rect{fill:transparent}
+.ps-lane:nth-of-type(odd) rect{fill:rgba(16,26,50,.035)}
+.ps-lane.on rect{fill:rgba(197,164,109,.18)}
+.ps-ll{font:500 11px var(--mono);letter-spacing:.12em;fill:var(--ab-ink3);transition:fill .25s}
+.ps-lane.on .ps-ll{fill:var(--ab-gold-text);font-weight:600}
+.ps-cn{font:500 11px var(--mono);letter-spacing:.1em;fill:var(--ab-gold-text);text-anchor:middle}
+.ps-route{fill:none;stroke:var(--ab-gold);stroke-width:1.6;stroke-dasharray:4 4}
+.ps-node circle{fill:#fff;stroke:var(--ab-navy);stroke-width:1.6;transition:fill .25s,opacity .25s}
+.ps-node text{font:600 12px var(--mono);fill:var(--ab-navy);text-anchor:middle}
+.ps-node.on circle{fill:var(--ab-gold)}
+/* Unselected steps stay fully legible: muted colour only, never faded */
+.ps-node.off circle{stroke:#8D95A8}
+.ps-node.off text{fill:var(--ab-ink3)}
+.ps-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ab-navy)}
+.ps-steps li{padding:22px 20px 26px;border-bottom:1px solid var(--ab-line);transition:background .25s}
+.ps-steps li:not(:nth-child(4n+1)){border-left:1px solid var(--ab-line)}
+.ps-steps li.off .ps-snum,.ps-steps li.off .ps-srole{color:var(--ab-ink3)}
+.ps-steps li.on{background:linear-gradient(var(--ab-gold),var(--ab-gold)) top/100% 3px no-repeat,rgba(197,164,109,.13)}
+.ps-snum{display:block;font:500 11.5px/1.5 var(--mono);letter-spacing:.1em;color:var(--ab-gold-text)}
+.ps-srole{display:block;font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-ink3);margin:2px 0 12px}
+.ps-steps h3{font:600 1.15rem/1.3 var(--serif);color:var(--ab-navy)}
+.ps .ps-steps p{font-size:15px;line-height:1.55}
+.ps-steps .ps-next{background:var(--ab-ivory)}
+.ps-steps .ps-next h3{margin:14px 0 8px}
+.ps .ps-out{margin-top:18px;min-height:1.5em;font-size:15px;color:var(--ab-navy)}
+
+/* 5. Why World STEM Cup? */
+.ps-why{background:var(--ab-navy)}
+.ps-why-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--ab-rule-dark)}
+.ps-why-list li{padding:32px 28px 8px 0;color:#9FB9CE}
+.ps-why-list li+li{padding-left:28px;border-left:1px solid var(--ab-rule-dark)}
+.ps-why-list .ps-ic{width:52px;height:52px;margin-bottom:20px}
+.ps-why-list h3{font:600 1.3rem/1.25 var(--serif)}
+.ab-dark .ps-why-list p{font-size:16px;line-height:1.6;margin-top:8px}
+
+/* 6. Common questions */
+.ps-faq{background:#fff}
+.ps-faq>.wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.ps .ps-faq-p{font-size:1.1rem;line-height:1.65;margin-top:20px}
+.ps-acc{border-top:2px solid var(--ab-navy)}
+.ps-acc details{border-bottom:1px solid var(--ab-line)}
+.ps-acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font:600 1.2rem/1.35 var(--serif);color:var(--ab-navy)}
+.ps-acc summary::-webkit-details-marker{display:none}
+.ps-acc summary::after{content:"";flex-shrink:0;width:14px;height:14px;
+  background:linear-gradient(var(--ab-gold),var(--ab-gold)) center/14px 1.6px no-repeat,linear-gradient(var(--ab-gold),var(--ab-gold)) center/1.6px 14px no-repeat;transition:transform .2s}
+.ps-acc details[open] summary::after{transform:rotate(45deg)}
+.ps-acc summary:hover span{text-decoration:underline;text-decoration-color:var(--ab-gold);text-underline-offset:4px}
+.ps .ps-acc p{padding:0 40px 24px 0;font-size:16px;line-height:1.65}
+.ps-acc p a{color:var(--ab-navy)}
+
+/* 7. Closing */
+.ps-close{background:var(--ab-ivory);position:relative;overflow:hidden;border-top:3px solid var(--ab-gold)}
+.ps-close::before{content:"";position:absolute;right:-180px;bottom:-260px;width:760px;height:760px;pointer-events:none;
+  background:repeating-radial-gradient(circle,transparent 0 47px,rgba(16,26,50,.06) 47px 48px)}
+.ps-close .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:72px;align-items:end}
+.ps-close h2{margin-top:18px}
+.ps .ps-close-p{margin-top:20px;font:400 clamp(1.2rem,1.9vw,1.45rem)/1.5 var(--serif);color:var(--ab-navy);max-width:34em}
+.ps-close .ab-cta{margin-top:0}
+.ps-close .ab-more a{color:var(--ab-navy)}
+.ps-close .ab-more a:hover{color:var(--ab-gold-text)}
+
+/* Responsive */
+@media (max-width:1080px){
+  .ps-steps{grid-template-columns:repeat(2,1fr)}
+  .ps-steps li:not(:nth-child(4n+1)){border-left:0}
+  .ps-steps li:nth-child(even){border-left:1px solid var(--ab-line)}
+  .ps-why-list{grid-template-columns:1fr 1fr}
+  .ps-why-list li:nth-child(3){padding-left:0;border-left:0}
+  .ps-why-list li:nth-child(n+3){border-top:1px solid var(--ab-rule-dark)}
+}
+@media (max-width:980px){
+  .ps .ps-hero .wrap,.ps-sch-grid,.ps-faq>.wrap,.ps-close .wrap{grid-template-columns:1fr;gap:40px}
+  .ps-commit{grid-template-columns:1fr}
+  .ps-commit li,.ps-commit li:nth-child(even){padding:28px 0;border-left:0}
+}
+@media (max-width:760px){
+  .ps-lanes-box{display:none}
+  .ps-steps{grid-template-columns:1fr}
+  .ps-steps li,.ps-steps li:nth-child(even){padding:20px 0 22px;border-left:0}
+  .ps-steps li.on{padding:20px 14px 22px;background:linear-gradient(var(--ab-gold),var(--ab-gold)) left/3px 100% no-repeat,rgba(197,164,109,.13)}
+}
+@media (max-width:560px){
+  .ps-guide{padding:22px 20px 8px}
+  .ps-commit li{gap:16px}
+  .ps .ps-ic{width:40px;height:40px}
+  .ps-sch li{grid-template-columns:52px 1fr}
+  .ps-board-fig{padding:16px}
+  .ps-roles button{flex:1 1 calc(50% - 8px)}
+  .ps-why-list{grid-template-columns:1fr}
+  .ps-why-list li,.ps-why-list li+li{padding:24px 0 16px;border-left:0}
+  .ps-why-list li+li{border-top:1px solid var(--ab-rule-dark)}
+  .ps .ps-acc p{padding-right:0}
+  .ps-close::before{width:480px;height:480px;right:-200px;bottom:-200px}
+  .ps-close .ab-cta .btn,.ps-sch-cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.ps *{transition:none !important}}
