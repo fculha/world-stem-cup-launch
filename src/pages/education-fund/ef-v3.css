@@ -1,0 +1,243 @@
+/* Education Fund page v3 styles: the approved Institutional Premium design (PO visual approval 2026-12-14 14:40 UTC;
+   Digital Access band approved with Digital Access Initiative v3 at 15:36 UTC).
+   The approved rules below are copied verbatim from the frozen reference
+   (redesign/website-release/education-fund/approved-v3/ef-v3.css, and the band rules from da-v3.css).
+   Tokens and base rules come from ../about/about-v3.css; the status labels (.hw-tag) and .hw-jump come from
+   ../how-it-works/how-v3.css. Every rule is limited to .ef or to the page's own ef-/da- classes.
+   The allocation-chart rules (.ef-bars, .ef-bar …) style the internal review view only; that view is not part of
+   the production page, so they match nothing here. */
+
+/* ---- Base rules the page needs (scoped to .ef) ---- */
+/* From the demo's site.css, same specificity as the About base rules. */
+.ef{--white:#FFFFFF;--rule:#DCD5C7;--ink-3:#626B7F;--brass:#A97B2C;--s2:8px;--s4:16px;--s5:24px;--s6:32px}
+:where(.ef) .btn-secondary:hover{background:#F1EDE5;color:var(--ink)}
+:where(.ef) blockquote{font:400 1.35rem/1.5 var(--serif);color:var(--ink);border-left:3px solid var(--brass);padding:var(--s2) 0 var(--s2) var(--s5);margin:var(--s6) 0}
+:where(.ef) table{width:100%;border-collapse:collapse;font-size:15.5px}
+:where(.ef) th,:where(.ef) td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule);white-space:nowrap}
+:where(.ef) th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:#FCFBF8}
+:where(.ef) tr:last-child td{border-bottom:0}
+/* Undo Tailwind preflight defaults that the demo does not have, so the approved rules render as approved
+   (same adjustments as How It Works and Parents & Schools v3: pseudo-element box model, inline SVG,
+   button letter-spacing). SVGs that the approved rules set to display:block keep that, because those rules are
+   more specific. */
+.ef ::before,.ef ::after{box-sizing:content-box}
+:where(.ef) svg{display:inline;vertical-align:baseline}
+:where(.ef) button{letter-spacing:normal}
+/* Document list (the demo's site.css .docs rules, same specificity) */
+:where(.ef) .docs{list-style:none;background:var(--white);border:1px solid var(--rule);border-radius:6px}
+:where(.ef) .docs li+li{border-top:1px solid var(--rule)}
+:where(.ef) .docs a{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s4);align-items:center;padding:var(--s4) var(--s5);text-decoration:none;color:var(--ink)}
+:where(.ef) .docs a:hover{background:#FCFBF8}
+:where(.ef) .docs .ic{width:32px;height:40px;border:1.5px solid var(--ink-3);border-radius:2px;font:600 9px/1 var(--mono);color:var(--ink-3);display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+:where(.ef) .docs .t{font-weight:600;font-size:16px;line-height:1.35}
+:where(.ef) .docs .m{display:block;font:400 13px/1.3 var(--mono);color:var(--ink-3);margin-top:3px}
+:where(.ef) .docs .go{font-size:14px;color:var(--blue);font-weight:600;white-space:nowrap}
+
+/* ---- Approved Education Fund v3 rules (verbatim from the frozen reference) ---- */
+
+.ef cite{font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--ab-gold-text)}
+.ef .ef-link{display:inline-block;margin-top:6px;font:500 14.5px/1.4 var(--sans);color:var(--ab-navy);text-decoration:none;border-bottom:1px solid var(--ab-gold);padding:10px 0 3px}
+.ef .ef-link:hover{color:var(--ab-gold-text)}
+
+/* 1. Hero */
+.ef .ef-hero .wrap{grid-template-columns:1.1fr .9fr}
+.ef-status{background:var(--ab-navy2);border:1px solid #2A3A5C;border-top:2px solid var(--ab-gold);padding:28px 32px 14px}
+.ef .ef-status h2{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold);margin:0 0 8px}
+.ef-status dl div{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--ab-rule-dark);align-items:start}
+.ef-status dl div:last-child{border-bottom:0}
+.ef-status dt{font:500 11.5px/2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-on-navy2)}
+.ef-status dd{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ef-status dd>span:last-child{color:#fff;font-size:15px;line-height:1.45}
+.ef-status .hw-tag.pend{border-color:rgba(255,255,255,.45);color:#D9DFE9}
+.ef-none{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#D9DFE9;padding:5px 0}
+
+/* 2. Mission */
+.ef-mission{background:#fff;border-top:1px solid var(--ab-line)}
+.ef-mis-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:end}
+.ef .ef-mis-p{margin-top:28px;font:400 clamp(1.25rem,2vw,1.55rem)/1.55 var(--serif);color:var(--ab-navy)}
+.ef-problem{margin:0;background:var(--ab-ivory);border:1px solid var(--ab-line);border-top:3px solid var(--ab-navy);padding:28px 30px}
+.ef-flabel{display:block;font:500 11.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-ink3)}
+.ef-problem blockquote{margin:14px 0 18px;font:600 1.25rem/1.45 var(--serif);color:var(--ab-navy)}
+.ef-problem figcaption{font-size:14px;color:var(--ab-ink3)}
+.ef-problem figcaption cite{font:italic 400 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ab-ink2)}
+.ef-quote{margin:80px 0 0;padding-top:40px;border-top:1px solid var(--ab-line);display:grid;grid-template-columns:auto 1fr;gap:12px 32px;align-items:baseline}
+.ef-quote::before{content:"";grid-row:span 2;width:48px;height:2px;background:var(--ab-gold);align-self:start;margin-top:22px}
+.ef .ef-quote blockquote{margin:0;border:0;padding:0;font:italic 400 clamp(1.45rem,2.6vw,2.1rem)/1.35 var(--serif);color:var(--ab-navy);max-width:30em}
+.ef-quote figcaption{font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-ink3)}
+
+/* 3. How the fund works */
+.ef-how{background:var(--ab-ivory)}
+.ef-how .ab-why-head p .hw-tag{margin-bottom:12px}
+.ef-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.ef-steps li{position:relative;background:#fff;border:1px solid var(--ab-line);padding:28px 30px 30px}
+.ef-steps li:not(:last-child)::after{content:"";position:absolute;top:84px;right:-26px;width:20px;height:20px;border-top:1.5px solid var(--ab-gold);border-right:1.5px solid var(--ab-gold);transform:rotate(45deg) scale(.6);z-index:1}
+.ef-steps figure{margin:0 0 22px;padding-bottom:20px;border-bottom:1px solid var(--ab-line)}
+.ef-art{display:block;width:100%;max-width:240px;height:auto;margin:0 auto}
+.ef-art .l{fill:none;stroke:var(--ab-navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ef-art .g{fill:none;stroke:var(--ab-gold);stroke-width:1.8;stroke-dasharray:4 4;stroke-linecap:round}
+.ef-art .g2{fill:none;stroke:var(--ab-gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ef-art .gd{fill:var(--ab-gold)}
+.ef-art .f{fill:#F4EBDA;stroke:var(--ab-navy);stroke-width:1.8}
+.ef-art .pc{font:600 26px var(--serif);fill:var(--ab-gold-text);text-anchor:middle}
+.ef-snum{display:block;font:500 11.5px/1.5 var(--mono);letter-spacing:.1em;color:var(--ab-gold-text)}
+.ef-steps h3{font:600 1.35rem/1.25 var(--serif);color:var(--ab-navy);margin:8px 0 8px}
+.ef .ef-steps p{font-size:16px;line-height:1.6}
+
+/* 4. Where support goes */
+.ef-support{background:#fff;border-top:1px solid var(--ab-line)}
+.ef-sup-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.ef-chart{margin:0;background:var(--ab-ivory);border:1px solid var(--ab-line);padding:28px 32px 26px}
+.ef-chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ef-chart-head h3{font:600 1.3rem/1.25 var(--serif);color:var(--ab-navy);margin:0}
+.ef .ef-chart-sub{font-size:14.5px;line-height:1.5;margin:8px 0 22px;color:var(--ab-ink3)}
+.ef-bars{display:grid;gap:4px}
+.ef-bar{display:grid;grid-template-columns:120px 1fr 52px;align-items:center;gap:16px;width:100%;min-height:48px;padding:6px 10px;margin:0 -10px;width:calc(100% + 20px);background:none;border:0;border-radius:2px;cursor:pointer;text-align:left;color:inherit}
+.ef-bar:hover,.ef-bar.on{background:#fff}
+.ef-bar:focus-visible{outline:2px solid var(--ab-navy);outline-offset:1px}
+.ef-bl{font:500 15px/1.3 var(--sans);color:var(--ab-navy)}
+.ef-track{position:relative;height:14px;border-left:1px solid #9AA2B5}
+.ef-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ab-blue);border-radius:0 4px 4px 0;transition:background .2s}
+.ef-bar.on .ef-fill,.ef-bar:hover .ef-fill{background:var(--ab-navy)}
+.ef-bv{font:600 1.05rem/1 var(--serif);color:var(--ab-navy);text-align:right}
+.ef-axis{display:flex;justify-content:space-between;margin:6px 68px 0 136px;font:500 10.5px/1 var(--mono);color:var(--ab-ink3)}
+.ef-axis span{width:0;display:flex;justify-content:center}
+.ef-chart figcaption{margin-top:20px;padding-top:14px;border-top:1px solid var(--ab-line);font-size:14.5px;color:var(--ab-navy);min-height:3em}
+.ef-areas{list-style:none;border-top:2px solid var(--ab-navy)}
+.ef-areas li{display:flex;gap:20px;align-items:flex-start;padding:20px 12px;border-bottom:1px solid var(--ab-line);color:var(--ab-blue);transition:background .2s}
+.ef-areas li.on{background:rgba(197,164,109,.13);box-shadow:inset 3px 0 0 var(--ab-gold)}
+.ef-ic{width:40px;height:40px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ef-areas h3{font:600 1.2rem/1.25 var(--serif);color:var(--ab-navy)}
+.ef .ef-areas p{font-size:15.5px;margin-top:4px}
+
+/* 5. Goals and results */
+.ef-goals{background:var(--ab-navy)}
+.ef-gr{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ab-rule-dark);border:1px solid var(--ab-rule-dark);margin-top:56px}
+.ef-col{background:var(--ab-navy);padding:32px 36px 34px}
+.ef-ledger{background:#16223B}
+.ef-col-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;padding-bottom:18px;border-bottom:1px solid var(--ab-rule-dark)}
+.ef-col-head h3{font:600 1.45rem/1.2 var(--serif)}
+.ef-kind{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-gold)}
+.ef-ledger .ef-kind{color:#D9DFE9}
+.ef-goal-list{list-style:none}
+.ef-goal-list li{padding:24px 0;border-bottom:1px dashed rgba(197,164,109,.35)}
+.ef-goal-list li:last-child{border-bottom:0;padding-bottom:0}
+.ef-big{font:600 clamp(2rem,3.4vw,2.7rem)/1 var(--serif);color:var(--ab-gold);letter-spacing:-.01em}
+.ef-gl{margin-left:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#D9DFE9}
+.ab-dark .ef-goal-list p{font-size:15.5px;line-height:1.6;margin:10px 0 8px}
+.ef-goals cite{color:var(--ab-gold)}
+.ef-ledger table{width:100%;border-collapse:collapse;margin-top:6px}
+.ef-ledger th,.ef-ledger td{padding:22px 0;border-bottom:1px solid var(--ab-rule-dark);text-align:left;vertical-align:middle}
+.ef .ef-ledger th{font:600 1.1rem/1.3 var(--serif);letter-spacing:0;text-transform:none;color:#fff;background:none;white-space:normal}
+.ef .ef-ledger td{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#D9DFE9;text-align:right;white-space:nowrap}
+.ef .ef-ledger tr:last-child td{border-bottom:1px solid var(--ab-rule-dark)}
+.ef-dash{display:inline-block;width:36px;height:0;border-top:2px dashed rgba(255,255,255,.4);vertical-align:middle;margin-right:14px}
+.ab-dark .ef-ledger-note{margin-top:22px;font-size:15px;line-height:1.6}
+
+/* 6. Accountability */
+.ef-commit{background:var(--ab-ivory)}
+.ef-commit .ab-why-head p .hw-tag{margin-bottom:12px}
+.ef-commits{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ab-navy)}
+.ef-commits li{padding:28px 26px 6px 0}
+.ef-commits li+li{padding-left:26px;border-left:1px solid var(--ab-line)}
+.ef-cn{display:block;font:600 1.6rem/1 var(--serif);color:var(--ab-gold)}
+.ef-commits h3{font:600 1.2rem/1.3 var(--serif);color:var(--ab-navy);margin:16px 0 8px}
+.ef .ef-commits p{font-size:15.5px;line-height:1.6;margin-bottom:12px}
+
+/* 7. Partner with us */
+.ef-partner{background:#fff;border-top:1px solid var(--ab-line)}
+.ef-par-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.ef-sub{font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-ink3);margin-bottom:14px}
+.ef-sub2{margin-top:40px}
+.ef-partners{list-style:none;border-top:2px solid var(--ab-navy)}
+.ef-partners li{padding:20px 0;border-bottom:1px solid var(--ab-line)}
+.ef-partners h4{font:600 1.2rem/1.3 var(--serif);color:var(--ab-navy)}
+.ef .ef-partners p{font-size:15.5px;line-height:1.6;margin-top:6px}
+.ef .ef-principle{margin-top:24px;padding:18px 22px;background:var(--ab-ivory);border-left:3px solid var(--ab-gold);font-size:15px;line-height:1.6;color:var(--ab-navy)}
+.ef-principle cite{display:block;margin-top:8px}
+.ef .ef-schools{margin-top:18px;font-size:15px}
+.ef-schools a{color:var(--ab-navy)}
+.ef-tiers{list-style:none;border-top:2px solid var(--ab-navy)}
+.ef-tiers li{padding:16px 0;border-bottom:1px solid var(--ab-line)}
+.ef-tiers div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ef-tiers b{font:600 1.15rem/1.3 var(--serif);color:var(--ab-navy)}
+.ef-tiers span{font:500 13px/1 var(--mono);color:var(--ab-gold-text)}
+.ef .ef-tiers p{font-size:14.5px;margin-top:4px;color:var(--ab-ink2)}
+
+/* 8. Closing */
+.ef-close{background:var(--ab-ivory);position:relative;overflow:hidden;border-top:3px solid var(--ab-gold)}
+.ef-close::before{content:"";position:absolute;right:-180px;bottom:-260px;width:760px;height:760px;pointer-events:none;
+  background:repeating-radial-gradient(circle,transparent 0 47px,rgba(16,26,50,.06) 47px 48px)}
+.ef-close .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:72px;align-items:end}
+.ef-close h2{margin-top:18px}
+.ef .ef-close-p{margin-top:16px;font:400 1.3rem/1.5 var(--serif);color:var(--ab-navy)}
+.ef-close .ab-cta{margin-top:0}
+.ef-close .ab-more a{color:var(--ab-navy)}
+.ef-close .ab-more a:hover{color:var(--ab-gold-text)}
+
+/* Safeguards (2026-12-14): allocation policy panel (public view), goal groups, provisional tiers */
+.ef-pstep{list-style:none;border-top:1px solid var(--ab-line)}
+.ef-pstep li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--ab-line)}
+.ef-pstep li:last-child{border-bottom:0;padding-bottom:4px}
+.ef-pn{flex-shrink:0;width:32px;height:32px;border:1.5px solid var(--ab-navy);border-radius:50%;display:grid;place-items:center;font:600 15px/1 var(--serif);color:var(--ab-navy)}
+.ef-pstep li:nth-child(n+2) .ef-pn{border-style:dashed;border-color:#8D95A8;color:var(--ab-ink3)}
+.ef-pstep h4{font:600 1.1rem/1.3 var(--serif);color:var(--ab-navy)}
+.ef .ef-pstep p{font-size:15px;line-height:1.55;margin:4px 0 10px}
+.ef-ggroup{margin:26px 0 0;padding-bottom:4px;font:500 11.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.ef-ggroup span{display:block;letter-spacing:.06em;text-transform:none;font:400 14px/1.5 var(--sans);color:#A9B3C6}
+.ef-ggroup+.ef-goal-list li:first-child{padding-top:14px}
+.ef-goal-list+.ef-ggroup{margin-top:30px;padding-top:26px;border-top:1px solid var(--ab-rule-dark)}
+.ef .ef-big.ef-word{font-size:clamp(1.7rem,2.8vw,2.2rem)}
+.ef .ef-tier-note{font-size:14.5px;line-height:1.55;color:var(--ab-ink2);margin:-2px 0 14px}
+.ef-tier-note .hw-tag{margin-right:8px;vertical-align:1px}
+
+/* Responsive */
+@media (max-width:1080px){
+  .ef-commits{grid-template-columns:1fr 1fr}
+  .ef-commits li:nth-child(3){padding-left:0;border-left:0}
+  .ef-commits li:nth-child(n+3){border-top:1px solid var(--ab-line)}
+  .ef-steps{gap:24px}
+  .ef-steps li:not(:last-child)::after{right:-22px}
+}
+@media (max-width:980px){
+  .ef .ef-hero .wrap,.ef-mis-grid,.ef-sup-grid,.ef-par-grid,.ef-close .wrap{grid-template-columns:1fr;gap:40px}
+  .ef-steps{grid-template-columns:1fr;gap:28px}
+  .ef-steps li:not(:last-child)::after{top:auto;bottom:-24px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg) scale(.6)}
+  .ef-gr{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ef-status{padding:22px 20px 8px}
+  .ef-status dl div{grid-template-columns:1fr;gap:6px}
+  .ef-quote{grid-template-columns:1fr;margin-top:56px}
+  .ef-quote::before{grid-row:auto;margin-top:0}
+  .ef-problem,.ef-chart,.ef-steps li{padding:22px 20px}
+  .ef-bar{grid-template-columns:92px 1fr 44px;gap:10px}
+  .ef-axis{margin:6px 54px 0 102px}
+  .ef-col{padding:24px 20px}
+  .ef .ef-ledger th,.ef .ef-ledger td{display:block;text-align:left;padding:0}
+  .ef-ledger tr{display:block;padding:18px 0;border-bottom:1px solid var(--ab-rule-dark)}
+  .ef .ef-ledger th{border:0;margin-bottom:6px}
+  .ef .ef-ledger td,.ef .ef-ledger tr:last-child td{border:0;white-space:normal}
+  .ef-commits{grid-template-columns:1fr}
+  .ef-commits li,.ef-commits li+li{padding:22px 0 6px;border-left:0}
+  .ef-commits li+li{border-top:1px solid var(--ab-line)}
+  .ef-close::before{width:480px;height:480px;right:-200px;bottom:-200px}
+  .ef-close .ab-cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.ef *{transition:none !important}}
+
+/* ---- Digital Access band on this page (verbatim from the frozen da-v3.css) ---- */
+.da-dots{display:block;width:100%;height:auto}
+.da-dots circle{fill:#26375A;transition:fill .45s ease}
+.da-band{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;margin-top:64px;background:#fff;border:1px solid var(--ab-line);border-left:3px solid var(--ab-gold);padding:28px 36px 28px 28px}
+.da-band-map{background:var(--ab-ivory);padding:12px}
+.da-mini circle{fill:#D5DAE3}
+.da-mini circle.af{fill:#B8924F}
+.da-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold-text)}
+.da-band h3{margin-top:12px;font:600 1.4rem/1.25 var(--serif);color:var(--ab-navy)}
+.da-band p{margin-top:8px;font-size:16px;line-height:1.6;max-width:44em}
+.da-band .ef-link{display:inline-block;margin-top:6px;font:500 14.5px/1.4 var(--sans);color:var(--ab-navy);text-decoration:none;border-bottom:1px solid var(--ab-gold);padding:10px 0 3px}
+.da-band .ef-link:hover{color:var(--ab-gold-text)}
+@media (max-width:860px){
+  .da-band{grid-template-columns:1fr;gap:20px;padding:24px 22px}
+  .da-band-map{max-width:220px}
+}
