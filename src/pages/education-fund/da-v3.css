@@ -1,0 +1,246 @@
+/* Digital Access Initiative page v3 styles: the approved Institutional Premium design (PO visual approval
+   2026-12-14 15:36 UTC, with the three refinements applied at 15:37).
+   Section 2 below is the frozen reference copied verbatim and unchanged
+   (redesign/website-release/education-fund/approved-v3/da-v3.css). The page root carries the classes "ab ef da",
+   as in the approved design, so it also uses ../about/about-v3.css, ../how-it-works/how-v3.css and ./ef-v3.css.
+   Its .da-band rules repeat the band rules already in ef-v3.css, unchanged and in the approved order, so the
+   Education Fund band renders exactly as before. The .ef-area-link, .da-band-top and .mobile-panel rules belong to
+   links on other pages; they match nothing on this page. */
+
+/* ---- 1. Base rules the page needs ---- */
+/* The email card's rules from the design's shared Sponsors stylesheet (demo/css/sp-v3.css, lines 101-105 and 147,
+   unchanged since 2026-12-16), with the same specificity. They apply inside the Digital Access page only. */
+:where(.da) .sp-mail{background:#fff;border:1px solid var(--ab-line);border-top:3px solid var(--ab-navy);padding:30px 32px 32px}
+:where(.da) .sp-mail h3{font:600 1.3rem/1.3 var(--serif);color:var(--ab-navy)}
+:where(.da) .sp-mail ol{margin:8px 0 26px;padding-left:22px;color:var(--ab-ink2);font-size:16px;line-height:1.8}
+@media (max-width:560px){
+  :where(.da) .sp-mail{padding:22px 20px}
+}
+/* Undo the Tailwind preflight default that the demo does not have (as on the earlier v3 pages): the email card's
+   numbered list keeps its browser-default numbers, as approved. */
+:where(.da) .sp-mail ol{list-style:decimal}
+
+/* ---- 2. Approved Digital Access v3 rules (verbatim from the frozen reference) ---- */
+
+/* World STEM Cup Digital Access Initiative (v3). Page styles are scoped to .da; the page also uses the .ab and .ef styles.
+   .da-band is the feature band shown on the Education Fund and Sponsors pages. */
+
+/* Hero */
+.da-crumb{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:500 12.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-gold)}
+.da-crumb a,.da-crumb span{white-space:nowrap}
+.da-crumb a{color:var(--ab-gold);text-decoration:none;border-bottom:1px solid rgba(197,164,109,.5)}
+.da-crumb a:hover{color:#fff}
+.da-crumb span[aria-current]{color:var(--ab-on-navy2)}
+.da .da-hero h1 em{display:block}
+.da .da-lede2{margin-top:14px;font:400 1.05rem/1.6 var(--sans);color:var(--ab-gold);max-width:34em}
+.da-strong{display:block;font:600 1.05rem/1.4 var(--serif);color:#fff}
+
+/* Why access matters */
+.da-why{background:var(--ab-ivory)}
+.da-why-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:auto auto;gap:24px 72px;align-items:start}
+.da-why-grid > div:first-child{grid-row:1}
+.da .da-p{font-size:1.15rem;line-height:1.65;margin-top:22px;max-width:32em}
+.da .da-quote{margin:0;grid-column:1;grid-row:2;padding-top:32px}
+.da .da-quote blockquote{font-size:clamp(1.3rem,2.2vw,1.75rem)}
+.da-art-fig{grid-column:2;grid-row:1 / span 2;margin:0;align-self:center;background:#fff;border:1px solid var(--ab-line);padding:28px 24px 8px}
+.da-art{display:block;width:100%;height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.da-art-globe{stroke:#C9CFDA;stroke-width:1.2}
+.da-art-dev{stroke:var(--ab-navy);stroke-width:1.8}
+.da-art-dev rect:nth-child(2){fill:#F4F1EA;stroke-width:1.2}
+.da-art-desk{stroke:var(--ab-navy);stroke-width:1.8}
+.da-art-gold{stroke:var(--ab-gold);stroke-width:1.6}
+.da .da-sub{margin-top:80px;font:600 1.35rem/1.3 var(--serif);color:var(--ab-navy)}
+.da-poss{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ab-line)}
+.da-poss li{padding:28px 28px 4px 0}
+.da-poss li+li{padding-left:28px;border-left:1px solid var(--ab-line)}
+.da-poss h4,.da-areas h3,.da-aud h3{font:600 1.15rem/1.3 var(--serif);color:var(--ab-navy);margin-top:14px}
+.da-poss p{margin-top:8px;font-size:15.5px;line-height:1.6}
+.da-ic{width:44px;height:44px;fill:none;stroke:var(--ab-blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Map */
+.da-vision{background:#fff}
+.da-mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:32px;align-items:start}
+.da-map{margin:0}
+.da-views{display:inline-flex;border:1px solid var(--ab-line);margin-bottom:18px}
+.da-views button{font:500 14px/1 var(--sans);padding:12px 18px;min-height:44px;background:#fff;color:var(--ab-navy);border:0;cursor:pointer}
+.da-views button+button{border-left:1px solid var(--ab-line)}
+.da-views button[aria-pressed="true"]{background:var(--ab-navy);color:#fff}
+.da-views button:focus-visible{outline:2px solid var(--ab-gold);outline-offset:2px}
+.da-map-box{background:var(--ab-ivory);border:1px solid var(--ab-line);padding:18px 12px}
+.da-dots{display:block;width:100%;height:auto}
+.da-dots circle{fill:#26375A;transition:fill .45s ease}
+.da-map[data-view="focus"] .da-dots circle{fill:#CDD3DE}
+.da-map[data-view="focus"] .da-dots circle.af{fill:#B8924F}
+.da-map[data-view="world"] .da-dots circle.af{fill:#26375A}
+.da-dots circle.vf{fill:var(--ab-blue)}
+.da-map figcaption{margin-top:16px;font:400 15px/1.55 var(--sans);color:var(--ab-ink2);padding-left:16px;border-left:2px solid var(--ab-gold)}
+.da-layers{border-top:2px solid var(--ab-navy);padding-top:20px}
+.da-layers h3{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold-text)}
+.da-layers h4{margin-top:26px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-ink3)}
+.da-layers ul{list-style:none;margin:12px 0 0;padding:0}
+.da-layers li{display:grid;grid-template-columns:14px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--ab-line);align-items:start}
+.da-layers b{font:600 15px/1.35 var(--sans);color:var(--ab-navy)}
+.da-lay-on li span:not(.da-key){display:block;font-size:14px;color:var(--ab-ink3);margin-top:2px}
+.da-lay-off li b{color:var(--ab-ink3);font-weight:500}
+.da-lay-off .ef-none{grid-column:2;font-size:11px;color:var(--ab-ink3);padding:2px 0 0}
+.da-key{width:12px;height:12px;border-radius:50%;margin-top:4px}
+.da-key-af{background:#B8924F}
+.da-key-w{background:#26375A}
+.da-key-off{border:1px dashed #9AA3B5}
+.da .da-credit{margin-top:18px;font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--ab-ink3)}
+
+/* Areas of support */
+.da-support{background:var(--ab-ivory)}
+.da-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--ab-line);border:1px solid var(--ab-line)}
+.da-areas li{background:#fff;padding:28px 22px 24px;display:flex;flex-direction:column}
+.da-areas p{margin-top:10px;font-size:15px;line-height:1.6;flex:1}
+.da-areas li.da-future{background:var(--ab-ivory)}
+.da-areas li.da-future .da-ic{stroke:#9AA3B5}
+.da-areas .hw-tag{align-self:flex-start;margin-top:18px}
+.da-cat{margin-top:18px;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ab-ink3)}
+.da-cat b{display:block;margin-top:4px;font:600 15px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--ab-navy)}
+
+/* Process */
+.da-process{background:#fff}
+.da-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.da-steps::before{content:"";position:absolute;left:10%;right:10%;top:31px;border-top:1px dashed var(--ab-gold)}
+.da-steps button{position:relative;width:100%;background:none;border:0;padding:8px 6px 18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;font:inherit;color:var(--ab-navy)}
+.da-sn{width:46px;height:46px;border-radius:50%;border:1px dashed var(--ab-navy);background:#fff;display:flex;align-items:center;justify-content:center;font:600 1.15rem/1 var(--serif);transition:background .25s,color .25s}
+.da-st{font:600 15px/1.3 var(--sans);text-align:center}
+.da-steps button[aria-pressed="true"] .da-sn{background:var(--ab-navy);color:#fff;border-style:solid}
+.da-steps button[aria-pressed="true"] .da-st{border-bottom:2px solid var(--ab-gold);padding-bottom:4px}
+.da-steps button:hover .da-sn{border-color:var(--ab-gold)}
+.da-steps button:focus-visible{outline:2px solid var(--ab-gold);outline-offset:2px}
+.da-step-out{margin-top:20px;background:var(--ab-ivory);border:1px solid var(--ab-line);border-top:3px solid var(--ab-navy);padding:30px 36px}
+.da-so-n{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold-text)}
+.da-step-out h3{font:600 1.5rem/1.25 var(--serif);color:var(--ab-navy);margin-top:10px}
+.da-so-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:18px}
+.da-so-grid h4{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-ink3)}
+.da-so-grid p{margin-top:10px;font-size:16px;line-height:1.65}
+.da-so-guard{border-left:2px solid var(--ab-gold);padding-left:24px}
+
+/* Principles */
+.da-approach{background:var(--ab-ivory)}
+.da-princ{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ab-line)}
+.da-princ li{padding:28px 22px 6px 0}
+.da-princ li+li{padding-left:22px;border-left:1px solid var(--ab-line)}
+.da-princ h3{font:600 1.1rem/1.3 var(--serif);color:var(--ab-navy);margin-top:14px}
+.da-princ p{margin-top:10px;font-size:15px;line-height:1.6}
+
+/* Partner */
+.da-partner{background:#fff}
+.da-aud{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.da-aud > li{border:1px solid var(--ab-line);border-top:3px solid var(--ab-gold);padding:28px 28px 26px;background:var(--ab-ivory)}
+.da-aud-k{display:block;margin-top:16px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ab-gold-text)}
+.da-aud ul{list-style:none;margin:10px 0 0;padding:0}
+.da-aud ul li{position:relative;padding:10px 0 10px 20px;border-bottom:1px solid var(--ab-line);font-size:15.5px;line-height:1.5;color:var(--ab-ink2)}
+.da-aud ul li:last-child{border-bottom:0}
+.da-aud ul li::before{content:"";position:absolute;left:0;top:20px;width:10px;height:1px;background:var(--ab-blue)}
+.da-aud a{color:var(--ab-navy)}
+.da-mail-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.da .sp-addr{display:inline-block;margin:10px 0 18px;font:400 clamp(1.2rem,2vw,1.45rem)/1.3 var(--serif);color:var(--ab-navy);text-decoration:none;border-bottom:1px solid var(--ab-gold);word-break:break-word}
+.da .sp-mail p{font-size:15px;color:var(--ab-ink3)}
+.da-terms{border:1px solid var(--ab-line);padding:30px 32px;background:var(--ab-ivory)}
+.da-terms h3{font:600 1.3rem/1.3 var(--serif);color:var(--ab-navy)}
+.da-terms ul{list-style:none;margin:14px 0 0;padding:0}
+.da-terms li{padding:14px 0;border-bottom:1px solid var(--ab-line);font-size:15.5px;line-height:1.6;color:var(--ab-ink2)}
+.da-terms li:last-child{border-bottom:0}
+.da-terms b{color:var(--ab-navy)}
+
+/* Transparency */
+.da-trans{background:var(--ab-navy)}
+.da-flow{list-style:none;margin:14px 0 0;padding:0}
+.da-flow li{position:relative;padding:0 0 26px 30px}
+.da-flow li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;border:1px solid var(--ab-gold);border-radius:50%}
+.da-flow li:not(:last-child)::after{content:"";position:absolute;left:8px;top:20px;bottom:4px;border-left:1px dashed rgba(197,164,109,.6)}
+.da-flow b{display:block;font:600 1.05rem/1.35 var(--serif);color:#fff}
+.da-flow li > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--ab-on-navy2)}
+.da-flow li.da-flow-end::before{background:var(--ab-gold)}
+.da-flow li:last-child{padding-bottom:0}
+
+/* Feature band on the Education Fund and Sponsors pages */
+.da-band{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;margin-top:64px;background:#fff;border:1px solid var(--ab-line);border-left:3px solid var(--ab-gold);padding:28px 36px 28px 28px}
+.da-band-map{background:var(--ab-ivory);padding:12px}
+.da-mini circle{fill:#D5DAE3}
+.da-mini circle.af{fill:#B8924F}
+.da-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ab-gold-text)}
+.da-band h3{margin-top:12px;font:600 1.4rem/1.25 var(--serif);color:var(--ab-navy)}
+.da-band p{margin-top:8px;font-size:16px;line-height:1.6;max-width:44em}
+.da-band .ef-link{display:inline-block;margin-top:6px;font:500 14.5px/1.4 var(--sans);color:var(--ab-navy);text-decoration:none;border-bottom:1px solid var(--ab-gold);padding:10px 0 3px}
+.da-band .ef-link:hover{color:var(--ab-gold-text)}
+
+/* Responsive */
+@media (max-width:1100px){
+  .da-areas{grid-template-columns:repeat(3,1fr)}
+  .da-princ{grid-template-columns:repeat(3,1fr)}
+  .da-princ li:nth-child(4){padding-left:0;border-left:0}
+  .da-mapgrid{grid-template-columns:1fr}
+  .da-layers{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .da-layers h3{grid-column:1 / -1}
+  .da-layers h4{grid-row:2;grid-column:2;margin-top:12px}
+  .da-lay-on{grid-column:1;grid-row:2 / span 2}
+  .da-lay-off{grid-column:2}
+  .da-credit{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .da-why-grid{grid-template-columns:1fr}
+  .da-art-fig{grid-column:1;grid-row:auto}
+  .da .da-quote{grid-row:auto}
+  .da-poss{grid-template-columns:1fr}
+  .da-poss li,.da-poss li+li{padding:22px 0 6px;border-left:0}
+  .da-poss li+li{border-top:1px solid var(--ab-line)}
+  .da-aud{grid-template-columns:1fr}
+  .da-mail-row{grid-template-columns:1fr}
+  .da-steps{grid-template-columns:1fr;gap:0}
+  .da-steps::before{left:22px;right:auto;top:30px;bottom:30px;border-top:0;border-left:1px dashed var(--ab-gold)}
+  .da-steps button{flex-direction:row;padding:6px 0;gap:18px;min-height:56px}
+  .da-st{text-align:left}
+  .da-so-grid{grid-template-columns:1fr;gap:22px}
+  .da-so-guard{padding-left:18px}
+  .da-band{grid-template-columns:1fr;gap:20px;padding:24px 22px}
+  .da-band-map{max-width:220px}
+}
+@media (max-width:760px){
+  .da-areas{grid-template-columns:1fr}
+  .da-princ{grid-template-columns:1fr}
+  .da-princ li,.da-princ li+li{padding:22px 0 8px;border-left:0}
+  .da-princ li+li{border-top:1px solid var(--ab-line)}
+  .da-layers{display:block}
+  .da-map-box{padding:16px 12px}
+  .da-views{display:flex}
+  .da-views button{flex:1;padding:12px 10px}
+  .da-step-out{padding:24px 20px}
+  .da-terms,.da .da-mail{padding:24px 20px}
+  .da-aud > li{padding:24px 20px}
+  .da .da-sub{margin-top:56px}
+}
+
+/* Links into the initiative from the Education Fund and Sponsors pages */
+.da-band.da-band-top{margin:0 0 40px}
+.ef .ef-area-link{display:inline-block;margin-top:8px;font:500 14px/1.4 var(--sans);color:var(--ab-navy);text-decoration:none;border-bottom:1px solid var(--ab-gold);padding:6px 0 2px}
+.ef .ef-area-link:hover{color:var(--ab-gold-text)}
+/* Top-level link stays marked on its sub-pages (e.g. Education Fund on the initiative page) */
+.mobile-panel a.section-current{color:var(--ink);border-left-color:var(--brass)}
+
+/* Future learning opportunities (possibilities, not delivered programmes): dashed frame, muted icons */
+.da-fo-wrap{margin-top:48px;border:1px dashed #BFB396;background:rgba(255,255,255,.55);padding:30px 32px 10px}
+.da-fo-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.da .da-fo-h{font:600 1.2rem/1.3 var(--serif);color:var(--ab-navy)}
+.da .da-fo-note{margin-top:10px;font-size:15px;line-height:1.6;max-width:46em;color:var(--ab-ink3)}
+.da-fo{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ab-line)}
+.da-fo li{padding:22px 22px 20px 0}
+.da-fo li+li{padding-left:22px;border-left:1px solid var(--ab-line)}
+.da-fo .da-ic{width:38px;height:38px;stroke:#7D8BA3}
+.da-fo h4{font:600 1.05rem/1.3 var(--serif);color:var(--ab-navy);margin-top:12px}
+.da-fo p{margin-top:6px;font-size:14.5px;line-height:1.55}
+@media (max-width:1100px){
+  .da-fo{grid-template-columns:1fr 1fr}
+  .da-fo li:nth-child(3){padding-left:0;border-left:0}
+  .da-fo li:nth-child(n+3){border-top:1px solid var(--ab-line)}
+}
+@media (max-width:560px){
+  .da-fo-wrap{padding:22px 18px 6px}
+  .da-fo{grid-template-columns:1fr}
+  .da-fo li,.da-fo li+li{padding:18px 0 14px;border-left:0}
+  .da-fo li+li{border-top:1px solid var(--ab-line)}
+}

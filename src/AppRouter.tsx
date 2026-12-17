@@ -48,6 +48,7 @@ import AboutPage from './pages/AboutPage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import ParentsSchoolsPage from './pages/ParentsSchoolsPage';
 import EducationFundPage from './pages/EducationFundPage';
+import DigitalAccessPage from './pages/DigitalAccessPage';
 import SponsorsPage from './pages/SponsorsPage';
 // Governance Pages
 import GovernancePage from './pages/governance/GovernancePage';
@@ -104,6 +105,7 @@ export default function AppRouter() {
                     <Route path="/parents-schools" element={<ParentsSchoolsPage />} />
                                                                                 <Route path="/education-fund" element={<EducationFundPage />} />
                                                                                 <Route path="/education-fund/why-fund-world-stem-cup" element={<WhyFundWorldStemCupPage />} />
+                                                                                <Route path="/education-fund/digital-access" element={<DigitalAccessPage />} />
                                                                                 <Route path="/sponsors" element={<SponsorsPage />} />
                                                                                 {/* Governance Routes */}
                                                                                 <Route path="/governance" element={<GovernancePage />} />
