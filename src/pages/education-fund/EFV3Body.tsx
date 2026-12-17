@@ -9,13 +9,14 @@
    - The internal TO CONFIRM markers are not rendered.
    - The allocation percentages exist only in the internal review view of the design and are not part of this page
      (PO safeguard 2): the page shows the four categories and "allocation policy pending approval".
-   - Links to the Digital Access Initiative page (/education-fund/digital-access) are not shown, because that page has
-     no production route yet (the catch-all would show the home page). The band itself is shown as approved, marked
-     "Proposed initiative · Not yet operational". Set SHOW_DIGITAL_ACCESS_PAGE to true once the route exists to restore
-     the two links exactly as designed.
+   - The two links to the Digital Access Initiative page (/education-fund/digital-access) are shown as designed: "About
+     the initiative" in the band, marked "Proposed initiative · Not yet operational", and "Digital Access Initiative"
+     under Technology. The page was released on 2026-12-17 (SHOW_DIGITAL_ACCESS_PAGE). The .ef-area-link style is in
+     ./da-v3.css, which the Digital Access page imports into the shared stylesheet.
    - Nothing on this page collects data or payments: contact is by email to partners@worldstemcup.com only.
    PO decisions of 2026-12-17 (implementation only; the frozen design is unchanged):
-   - EF-D1 the Digital Access page stays a separate release; its two links stay hidden (above).
+   - EF-D1 the Digital Access page stays a separate release; its two links stay hidden until it is live. Superseded by
+     the PO integration authorisation after the Digital Access release (2026-12-17): the two links are shown (above).
    - EF-W1 no unconditional promise of free participation: the goal tile that read "Free · for all students" keeps
      its place and layout ("Terms · to be announced", short enough to stay on one line at 320 px) and says
      "Participation terms will be announced in the official competition rules."
@@ -45,8 +46,8 @@ import '../how-it-works/how-v3.css';
 import './ef-v3.css';
 import { DA_MAP } from './daMapData';
 
-/* The Digital Access Initiative page links stay hidden until that page has a production route (see the header comment). */
-const SHOW_DIGITAL_ACCESS_PAGE = false;
+/* The Digital Access Initiative page is live, so its two approved links are shown (see the header comment). */
+const SHOW_DIGITAL_ACCESS_PAGE = true;
 const DA_HREF = '/education-fund/digital-access';
 /* PO decisions EF-T1, EF-L1, EF-L2 and EF-L3 (2026-12-17); see the header comment. Each restores the approved design when true. */
 const SHOW_SPONSORSHIP_TIERS = false;
