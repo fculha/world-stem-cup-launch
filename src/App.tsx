@@ -6,6 +6,7 @@ import {
   Medal, TrendingUp, Lock, Eye, MapPin, Loader2, AlertCircle, LogIn, X, Radio
 } from 'lucide-react';
 import { API_URL } from './lib/api';
+import { HOMEPAGE_SHOW_ORIGINAL as ORIG } from './config/homepageIntegrity';
 
 // Registration Form Component
 function RegistrationForm() {
@@ -355,6 +356,22 @@ const stats = [
   { value: '$1M+', label: 'In Prizes', icon: Gift },
 ];
 
+// Corrected content (homepage integrity corrections, 2026-12-18). Stage names, stage texts and integrity
+// measures are taken word for word from the approved How It Works page (src/pages/how-it-works/HowV3Body.tsx).
+const fiveStages = [
+  { step: 1, title: 'School Championship', desc: 'Teams form at your school. Compete against classmates to qualify for city-level competition.', icon: School, color: '#4361ee' },
+  { step: 2, title: 'City / Provincial Championship', desc: 'Top school teams compete against other schools in your city or province. Winners advance to the National Championship.', icon: MapPin, color: '#7c3aed' },
+  { step: 3, title: 'National Championship', desc: 'Represent your city or province at the national level. The best teams earn a place at the Continental Championship.', icon: Award, color: '#f72585' },
+  { step: 4, title: 'Continental Championship', desc: 'National champions meet teams from across their continent.', icon: Globe, color: '#fb923c' },
+  { step: 5, title: 'World Championship', desc: 'Compete against the brightest minds from around the globe. Champions are crowned.', icon: Trophy, color: '#ffd700' },
+];
+
+const plannedIntegrityMeasures = [
+  { title: 'Proctored Environment', desc: 'Competitions are planned to be monitored, to ensure fair play and prevent unauthorized assistance.', icon: Eye },
+  { title: 'Time-Locked Rounds', desc: 'Strict time limits are planned, so that all teams compete under the same conditions.', icon: Lock },
+  { title: 'Verified Results', desc: 'Scores are planned to be verified before advancement to the next level.', icon: Shield },
+];
+
 function App() {
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [showCompetitionDropdown, setShowCompetitionDropdown] = useState(false);
@@ -624,26 +641,43 @@ function App() {
             <span className="text-sm">Season 1 Launching Soon</span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl min-[360px]:text-5xl md:text-7xl font-bold mb-6 leading-tight">
             The World's Premier
             <span className="block bg-gradient-to-r from-[#4361ee] via-[#7c3aed] to-[#f72585] bg-clip-text text-transparent">
               STEM Championship
             </span>
           </h1>
           
+          {ORIG.heroWording ? (
           <p className="text-xl text-white/70 mb-8 max-w-2xl mx-auto">
-            Compete in Science, Technology, Engineering, and Math against students from 100+ countries. 
+            Compete in Science, Technology, Engineering, and Math against students from 100+ countries.
             Win scholarships, prizes, and global recognition.
           </p>
-          
+          ) : (
+          <p className="text-xl text-white/70 mb-8 max-w-2xl mx-auto">
+            A planned competition in Science, Technology, Engineering, and Math for school students, with a long-term goal of reaching all 195 countries.
+            Awards and recognition will be announced once confirmed.
+          </p>
+          )}
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a 
-              href="#register" 
+            {ORIG.heroWording ? (
+            <a
+              href="#register"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-[#4361ee] to-[#f72585] px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition-opacity"
             >
               Register Your School
               <ArrowRight className="w-5 h-5" />
             </a>
+            ) : (
+            <Link
+              to="/parents-schools"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#4361ee] to-[#f72585] px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition-opacity"
+            >
+              Information for Schools
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            )}
             <button 
               onClick={() => setShowVideoModal(true)}
               className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-colors"
@@ -653,13 +687,16 @@ function App() {
             </button>
           </div>
           
-          {/* Countdown */}
+          {/* Countdown (H-5: hidden; it restarted at 45 days on every page load) */}
+          {ORIG.countdown && (
           <div className="mb-12">
             <p className="text-white/50 mb-4">Season 1 Starts In</p>
             <Countdown />
           </div>
-          
-          {/* Stats */}
+          )}
+
+          {/* Stats (H-4: hidden; no evidence for these figures) */}
+          {ORIG.heroStats && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, i) => (
               <div key={i} className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
@@ -669,10 +706,11 @@ function App() {
               </div>
             ))}
           </div>
+          )}
         </div>
         
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <div className="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
           <ChevronRight className="w-8 h-8 rotate-90 text-white/50" />
         </div>
       </section>
@@ -683,10 +721,44 @@ function App() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">How It Works</h2>
             <p className="text-white/60 max-w-2xl mx-auto">
-              From your school to the world stage in four exciting rounds
+              {ORIG.fourRounds ? 'From your school to the world stage in four exciting rounds' : 'From your school to the world stage in five championship stages'}
             </p>
           </div>
-          
+
+          {!ORIG.fourRounds && (
+          <div className="grid md:grid-cols-3 gap-8">
+            {fiveStages.map((item, i) => (
+              <div key={i} className="relative">
+                {(i === 0 || i === 1 || i === 3) && (
+                  <div className="hidden md:block absolute top-12 left-full w-full h-0.5 bg-gradient-to-r from-white/20 to-transparent z-0"></div>
+                )}
+                <div className="relative z-10 bg-[#16213e] rounded-2xl p-8 border border-white/10 hover:border-white/30 transition-colors">
+                  <div
+                    className="w-16 h-16 rounded-xl flex items-center justify-center mb-6"
+                    style={{ backgroundColor: `${item.color}20` }}
+                  >
+                    <item.icon className="w-8 h-8" style={{ color: item.color }} />
+                  </div>
+                  <div className="text-sm text-white/40 mb-2">Stage {item.step}</div>
+                  <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                  <p className="text-white/60 text-sm">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+            <div className="relative">
+              <div className="relative z-10 bg-white/5 rounded-2xl p-8 border border-white/10">
+                <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-white/10">
+                  <CheckCircle className="w-8 h-8 text-white/60" />
+                </div>
+                <div className="text-sm text-white/40 mb-2">Competition rules</div>
+                <h3 className="text-xl font-bold mb-3">To be confirmed</h3>
+                <p className="text-white/60 text-sm">The five championship stages and their order are the approved World STEM Cup structure. Season dates, team format and how teams advance will be published in the official competition rules.</p>
+              </div>
+            </div>
+          </div>
+          )}
+
+          {ORIG.fourRounds && (
           <div className="grid md:grid-cols-4 gap-8">
             {[
               { step: 1, title: 'School Round', desc: 'Form a team of 4 students + 1 mentor. Compete against other teams in your school.', icon: School, color: '#4361ee' },
@@ -712,19 +784,30 @@ function App() {
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
 
       {/* Rewards Section */}
       <section id="rewards" className="py-24 px-6 bg-gradient-to-b from-[#0a0a1a] to-[#1a1a3e]">
         <div className="max-w-7xl mx-auto">
+          {ORIG.rewardsShop ? (
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Rewards & Marketplace</h2>
             <p className="text-white/60 max-w-2xl mx-auto">
               Earn points through competition and redeem them for amazing prizes
             </p>
           </div>
-          
+          ) : (
+          <div className="text-center">
+            <h2 className="text-4xl font-bold mb-4">Rewards</h2>
+            <p className="text-white/60 max-w-2xl mx-auto">
+              A recognition programme for students is being designed. No points, prizes or rewards are offered at this time; details will be published only once confirmed.
+            </p>
+          </div>
+          )}
+
+          {ORIG.rewardsShop && (
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-2xl font-bold mb-6">Earn Points</h3>
@@ -767,6 +850,7 @@ function App() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </section>
 
@@ -776,16 +860,18 @@ function App() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Fair Play & Integrity</h2>
             <p className="text-white/60 max-w-2xl mx-auto">
-              Advanced anti-cheat technology ensures every competition is fair
+              {ORIG.integrityClaims
+                ? 'Advanced anti-cheat technology ensures every competition is fair'
+                : 'Planned measures so that every competition is honest and every achievement is earned. Which ones apply, and how, will be confirmed in the competition rules before Season 1.'}
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
-            {[
+            {(ORIG.integrityClaims ? [
               { title: 'AI Proctoring', desc: 'Real-time monitoring with computer vision to detect suspicious behavior during matches.', icon: Eye },
               { title: 'Secure Environment', desc: 'Locked browser mode prevents access to external resources during competition.', icon: Lock },
               { title: 'Risk Scoring', desc: 'Machine learning algorithms flag anomalies for human review before results are finalized.', icon: Shield },
-            ].map((item, i) => (
+            ] : plannedIntegrityMeasures).map((item, i) => (
               <div key={i} className="bg-gradient-to-br from-[#16213e] to-[#1a1a3e] rounded-2xl p-8 border border-white/10">
                 <div className="w-14 h-14 bg-[#f72585]/20 rounded-xl flex items-center justify-center mb-6">
                   <item.icon className="w-7 h-7 text-[#f72585]" />
@@ -798,7 +884,8 @@ function App() {
         </div>
       </section>
 
-      {/* Leaderboards Section */}
+      {/* Leaderboards Section (H-3: hidden; the teams, schools and scores were invented) */}
+      {ORIG.leaderboard && (
       <section id="leaderboards" className="py-24 px-6 bg-gradient-to-b from-[#0a0a1a] to-[#1a1a3e]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
@@ -852,17 +939,28 @@ function App() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Sponsors Section */}
       <section id="sponsors" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
+          {ORIG.sponsorNamesAndPrices ? (
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Our Sponsors</h2>
             <p className="text-white/60 max-w-2xl mx-auto">
               Partnering with leading organizations to empower STEM education worldwide
             </p>
           </div>
-          
+          ) : (
+          <div className="text-center">
+            <h2 className="text-4xl font-bold mb-4">Sponsorship Opportunities</h2>
+            <p className="text-white/60 max-w-2xl mx-auto">
+              The World STEM Cup welcomes organizations that wish to support STEM education worldwide. Sponsors will be listed here only once agreements are confirmed.
+            </p>
+          </div>
+          )}
+
+          {ORIG.sponsorNamesAndPrices && (
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {sponsorTiers.map((tier, i) => (
               <div key={i} className="bg-[#16213e] rounded-2xl p-6 border border-white/10">
@@ -881,6 +979,7 @@ function App() {
               </div>
             ))}
           </div>
+          )}
           
           <div className="text-center mt-12">
             <a 
@@ -899,21 +998,37 @@ function App() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-[#f72585]/20 px-4 py-2 rounded-full mb-6">
             <Globe className="w-4 h-4 text-[#f72585]" />
-            <span className="text-sm text-[#f72585]">Opportunity</span>
+            <span className="text-sm text-[#f72585]">{ORIG.coordinatorCommission ? 'Opportunity' : 'Planned Role'}</span>
           </div>
-          
+
+          {ORIG.coordinatorCommission ? (
+          <>
           <h2 className="text-4xl font-bold mb-6">Become a National Coordinator</h2>
           <p className="text-white/60 mb-8 max-w-2xl mx-auto">
-            Lead the World STEM Cup in your country. Recruit schools, organize national finals, 
+            Lead the World STEM Cup in your country. Recruit schools, organize national finals,
             and earn commission on every registration. Join our global network of education leaders.
           </p>
-          
+          </>
+          ) : (
+          <>
+          <h2 className="text-4xl font-bold mb-6">National Coordinators</h2>
+          <p className="text-white/60 mb-8 max-w-2xl mx-auto">
+            National Coordinator roles are planned to help lead the World STEM Cup in each country,
+            working with schools and organizing national competitions. Details of the role will be announced.
+          </p>
+          </>
+          )}
+
           <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {[
+            {(ORIG.coordinatorCommission ? [
               { title: 'Recruit Schools', desc: 'Build your network of participating schools', icon: School },
               { title: 'Earn Commission', desc: '5% → 10% → 15% tiered earnings', icon: TrendingUp },
               { title: 'Make Impact', desc: 'Empower STEM education in your country', icon: Target },
-            ].map((item, i) => (
+            ] : [
+              { title: 'Work with Schools', desc: 'Help schools in your country take part', icon: School },
+              { title: 'Role Details', desc: 'Terms and responsibilities will be announced', icon: CheckCircle },
+              { title: 'Make Impact', desc: 'Empower STEM education in your country', icon: Target },
+            ]).map((item, i) => (
               <div key={i} className="bg-white/5 rounded-xl p-6 border border-white/10">
                 <item.icon className="w-8 h-8 text-[#f72585] mx-auto mb-4" />
                 <h3 className="font-bold mb-2">{item.title}</h3>
@@ -922,13 +1037,15 @@ function App() {
             ))}
           </div>
           
-          <a 
-            href="mailto:coordinators@worldstemcup.com" 
+          {ORIG.coordinatorCommission && (
+          <a
+            href="mailto:coordinators@worldstemcup.com"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-[#f72585] to-[#7c3aed] px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition-opacity"
           >
             Apply Now
             <ArrowRight className="w-5 h-5" />
           </a>
+          )}
         </div>
       </section>
 
@@ -938,24 +1055,42 @@ function App() {
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 bg-[#4361ee]/20 px-4 py-2 rounded-full mb-6">
               <Star className="w-4 h-4 text-[#4361ee]" />
-              <span className="text-sm text-[#4361ee]">Registration Now Open</span>
+              <span className="text-sm text-[#4361ee]">{ORIG.registrationForm ? 'Registration Now Open' : 'Registration Opens Soon'}</span>
             </div>
-            
+
+            {ORIG.registrationForm ? (
+            <>
             <h2 className="text-4xl font-bold mb-6">Register Your School</h2>
             <p className="text-white/60 mb-8 max-w-2xl mx-auto">
-              Join the World STEM Cup Season 1 and compete against schools from 100+ countries. 
+              Join the World STEM Cup Season 1 and compete against schools from 100+ countries.
               Fill out the form below to register your school.
             </p>
+            </>
+            ) : (
+            <>
+            <h2 className="text-4xl font-bold mb-6">School Registration</h2>
+            <p className="text-white/60 mb-8 max-w-2xl mx-auto">
+              School registration for Season 1 is not yet open. It will open once the registration process has been fully verified.
+              In the meantime, schools can learn more on the{' '}
+              <Link to="/parents-schools" className="text-[#4361ee] hover:underline">Parents &amp; Schools</Link> page.
+            </p>
+            </>
+            )}
           </div>
-          
-          <RegistrationForm />
-          
+
+          {/* H-1: the form is not rendered, so no school or personal data can be entered or sent. */}
+          {ORIG.registrationForm && <RegistrationForm />}
+
           <div className="grid md:grid-cols-3 gap-6 mt-12">
-            {[
+            {(ORIG.registrationCards ? [
               { title: 'Free to Participate', desc: 'No registration fees for schools', icon: Gift },
               { title: 'Global Competition', desc: 'Compete with 100+ countries', icon: Globe },
               { title: 'Win Prizes', desc: 'Scholarships and rewards', icon: Trophy },
-            ].map((item, i) => (
+            ] : [
+              { title: 'Participation', desc: 'Costs and eligibility will be set out in the official competition rules', icon: Gift },
+              { title: 'Global Competition', desc: 'Long-term goal: schools from all 195 countries', icon: Globe },
+              { title: 'Recognition', desc: 'Awards will be announced once confirmed', icon: Trophy },
+            ]).map((item, i) => (
               <div key={i} className="bg-white/5 rounded-xl p-6 border border-white/10 text-center">
                 <item.icon className="w-8 h-8 text-[#4361ee] mx-auto mb-4" />
                 <h4 className="font-bold mb-2">{item.title}</h4>
