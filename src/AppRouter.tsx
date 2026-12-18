@@ -66,6 +66,17 @@ import TeamPage from './pages/TeamPage';
 import BracketPage from './pages/BracketPage';
 // Play Match Page (Real Gameplay)
 import PlayMatchPage from './pages/play/PlayMatchPage';
+// Competition data integrity safeguard (temporary, PO authorisation 2026-12-18): each public competition route shows
+// the neutral Coming Soon page until its flag in competitionPublication.ts is set to true. Imported last so the
+// stylesheet order of the existing pages is unchanged.
+import CompetitionComingSoonPage from './pages/competition/CompetitionComingSoonPage';
+import { COMPETITION_PAGES_PUBLISHED, COMPETITION_SECTION_LABEL, type CompetitionPageKey } from './config/competitionPublication';
+import type { ReactElement } from 'react';
+
+/* The original page when its flag is true; otherwise the neutral page, at the same URL. */
+function competitionPage(key: CompetitionPageKey, page: ReactElement) {
+  return COMPETITION_PAGES_PUBLISHED[key] ? page : <CompetitionComingSoonPage section={COMPETITION_SECTION_LABEL[key]} />;
+}
 
 export default function AppRouter() {
   return (
@@ -79,25 +90,25 @@ export default function AppRouter() {
           <Route path="/register/school-admin" element={<RegisterSchoolAdminPage />} />
           <Route path="/register/teacher" element={<RegisterTeacherPage />} />
           <Route path="/register/student" element={<RegisterStudentPage />} />
-                    <Route path="/leaderboard" element={<LeaderboardPage />} />
-                                        <Route path="/watch" element={<WatchLivePage />} />
-                                        <Route path="/watch/:matchId" element={<LiveMatchPage />} />
-                                        <Route path="/state-qualifier/:tournamentId" element={<StateQualifierPage />} />
-                    <Route path="/schools" element={<FindSchoolsPage />} />
-          <Route path="/find-schools" element={<FindSchoolsPage />} />
+                    <Route path="/leaderboard" element={competitionPage('leaderboard', <LeaderboardPage />)} />
+                                        <Route path="/watch" element={competitionPage('watch', <WatchLivePage />)} />
+                                        <Route path="/watch/:matchId" element={competitionPage('watchMatch', <LiveMatchPage />)} />
+                                        <Route path="/state-qualifier/:tournamentId" element={competitionPage('stateQualifier', <StateQualifierPage />)} />
+                    <Route path="/schools" element={competitionPage('findSchools', <FindSchoolsPage />)} />
+          <Route path="/find-schools" element={competitionPage('findSchools', <FindSchoolsPage />)} />
           
                     {/* World Cup Style Public Pages */}
-                    <Route path="/world" element={<WorldPage />} />
-                    <Route path="/states" element={<StatesPage />} />
-                    <Route path="/dodea" element={<DoDEAPage />} />
-                    <Route path="/state/:stateCode" element={<StatePage />} />
+                    <Route path="/world" element={competitionPage('world', <WorldPage />)} />
+                    <Route path="/states" element={competitionPage('states', <StatesPage />)} />
+                    <Route path="/dodea" element={competitionPage('dodea', <DoDEAPage />)} />
+                    <Route path="/state/:stateCode" element={competitionPage('state', <StatePage />)} />
                     <Route path="/state/MD/current" element={<Navigate to="/state/MD" replace />} />
-                    <Route path="/tournament/:tournamentId" element={<StateQualifierPage />} />
-                    <Route path="/group/:groupId" element={<GroupPage />} />
-                    <Route path="/match/:matchId" element={<MatchPage />} />
-                    <Route path="/team/:teamId" element={<TeamPage />} />
-                    <Route path="/bracket/:tournamentId" element={<BracketPage />} />
-                    <Route path="/bracket" element={<BracketPage />} />
+                    <Route path="/tournament/:tournamentId" element={competitionPage('stateQualifier', <StateQualifierPage />)} />
+                    <Route path="/group/:groupId" element={competitionPage('group', <GroupPage />)} />
+                    <Route path="/match/:matchId" element={competitionPage('match', <MatchPage />)} />
+                    <Route path="/team/:teamId" element={competitionPage('team', <TeamPage />)} />
+                    <Route path="/bracket/:tournamentId" element={competitionPage('bracket', <BracketPage />)} />
+                    <Route path="/bracket" element={competitionPage('bracket', <BracketPage />)} />
                     <Route path="/bracket/current" element={<Navigate to="/bracket" replace />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/who-we-are" element={<AboutPage />} />
