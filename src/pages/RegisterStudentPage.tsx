@@ -1,9 +1,17 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, Mail, Lock, Key, Loader2, AlertCircle, ArrowLeft, CheckCircle, Users } from 'lucide-react';
+import { PUBLIC_REGISTRATION_OPEN } from '../config/registration';
+import RegistrationClosedPage from '../components/RegistrationClosedNotice';
 import { useAuth, StudentRegisterData } from '../contexts/AuthContext';
 
+/* Temporary registration pause (src/config/registration.ts): the page shows the neutral notice while registration
+   is closed. The original form below is unchanged and renders again when PUBLIC_REGISTRATION_OPEN is true. */
 export default function RegisterStudentPage() {
+  return PUBLIC_REGISTRATION_OPEN ? <RegisterStudentForm /> : <RegistrationClosedPage />;
+}
+
+function RegisterStudentForm() {
   const [formData, setFormData] = useState<StudentRegisterData>({
     invite_code: '',
     first_name: '',

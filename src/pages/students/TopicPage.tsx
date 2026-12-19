@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { 
-  BookOpen, Calculator, Atom, Code, Dna, Brain, BarChart3, 
-  ChevronDown, ChevronLeft, ChevronRight, Globe, Shield, GraduationCap,
-  CheckCircle, Play, FileText, Lightbulb, Languages, Check
+import {
+  BookOpen, Calculator, Atom, Code, Dna, Brain, BarChart3, ChevronDown, ChevronLeft, ChevronRight, CheckCircle, Play, FileText, Lightbulb, Languages, Check
 } from 'lucide-react';
+import SiteHeader from '../../components/site/SiteHeader';
+import SiteFooter from '../../components/site/SiteFooter';
 
 // Subject metadata
 const subjectMeta: Record<string, { name: string; icon: typeof Calculator; color: string }> = {
@@ -18,7 +18,7 @@ const subjectMeta: Record<string, { name: string; icon: typeof Calculator; color
 };
 
 // Sample topic content (in a real app, this would come from an API)
-const topicContent: Record<string, {
+export const topicContent: Record<string, {
   title: string;
   titleEn: string;
   concept: { native: string; english: string };
@@ -2643,9 +2643,6 @@ export default function TopicPage() {
   const [searchParams] = useSearchParams();
   const langParam = searchParams.get('lang') || 'en';
   
-  const [showCompetitionDropdown, setShowCompetitionDropdown] = useState(false);
-  const [showGovernanceDropdown, setShowGovernanceDropdown] = useState(false);
-  const [showStudentsDropdown, setShowStudentsDropdown] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState(langParam);
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const [activeTab, setActiveTab] = useState<'concept' | 'examples' | 'practice'>('concept');
@@ -2664,105 +2661,7 @@ export default function TopicPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a0a1a] via-[#1a1a3a] to-[#0a0a1a] text-white font-sans">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a1a]/90 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center">
-          <Link to="/" className="flex items-center gap-3 mr-8">
-            <img src="/wsc-logo-full.png" alt="World STEM Cup" className="h-32 object-contain -my-8" />
-          </Link>
-          <div className="hidden md:flex items-center gap-8 flex-1">
-            <Link to="/about" className="text-sm text-white/70 hover:text-white transition-colors">About</Link>
-            <Link to="/how-it-works" className="text-sm text-white/70 hover:text-white transition-colors">How It Works</Link>
-            <Link to="/parents-schools" className="text-sm text-white/70 hover:text-white transition-colors">Parents & Schools</Link>
-            <Link to="/education-fund" className="text-sm text-white/70 hover:text-white transition-colors">Education Fund</Link>
-            <Link to="/sponsors" className="text-sm text-white/70 hover:text-white transition-colors">Sponsors</Link>
-            
-            {/* Students Dropdown */}
-            <div className="relative">
-              <button 
-                onClick={() => { setShowStudentsDropdown(v => !v); setShowGovernanceDropdown(false); setShowCompetitionDropdown(false); }}
-                className="text-sm text-white font-medium hover:text-white transition-colors flex items-center gap-1"
-              >
-                <GraduationCap className="w-4 h-4" />
-                Students
-                <ChevronDown className={`w-3 h-3 transition-transform ${showStudentsDropdown ? 'rotate-180' : ''}`} />
-              </button>
-              {showStudentsDropdown && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-[#16213e] border border-white/10 rounded-lg shadow-xl py-2 z-50">
-                  <Link 
-                    to="/students/study-practice"
-                    onClick={() => setShowStudentsDropdown(false)}
-                    className="block px-4 py-2 text-sm text-white font-medium hover:bg-white/5 transition-colors"
-                  >
-                    Study & Practice
-                  </Link>
-                  <Link 
-                    to="/students/for-students"
-                    onClick={() => setShowStudentsDropdown(false)}
-                    className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors"
-                  >
-                    For Students
-                  </Link>
-                </div>
-              )}
-            </div>
-            
-            {/* Governance Dropdown */}
-            <div className="relative">
-              <button 
-                onClick={() => { setShowGovernanceDropdown(v => !v); setShowCompetitionDropdown(false); setShowStudentsDropdown(false); }}
-                className="text-sm text-white/70 hover:text-white transition-colors flex items-center gap-1"
-              >
-                <Shield className="w-4 h-4" />
-                Governance
-                <ChevronDown className={`w-3 h-3 transition-transform ${showGovernanceDropdown ? 'rotate-180' : ''}`} />
-              </button>
-              {showGovernanceDropdown && (
-                <div className="absolute top-full left-0 mt-2 w-56 bg-[#16213e] border border-white/10 rounded-lg shadow-xl py-2 z-50">
-                  <Link to="/governance" onClick={() => setShowGovernanceDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Overview</Link>
-                  <Link to="/governance/academic-independence" onClick={() => setShowGovernanceDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Academic Independence</Link>
-                  <Link to="/governance/conflict-of-interest" onClick={() => setShowGovernanceDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Conflict of Interest</Link>
-                  <Link to="/governance/data-protection-child-safety" onClick={() => setShowGovernanceDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Data Protection & Child Safety</Link>
-                  <Link to="/governance/organizational-structure" onClick={() => setShowGovernanceDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Organizational Structure</Link>
-                </div>
-              )}
-            </div>
-            
-            {/* Competition Dropdown */}
-            <div className="relative">
-              <button 
-                onClick={() => { setShowCompetitionDropdown(v => !v); setShowGovernanceDropdown(false); setShowStudentsDropdown(false); }}
-                className="text-sm text-white/70 hover:text-white transition-colors flex items-center gap-1"
-              >
-                <Globe className="w-4 h-4" />
-                Competition
-                <ChevronDown className={`w-3 h-3 transition-transform ${showCompetitionDropdown ? 'rotate-180' : ''}`} />
-              </button>
-              {showCompetitionDropdown && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-[#16213e] border border-white/10 rounded-lg shadow-xl py-2 z-50">
-                  <Link to="/world" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Overview</Link>
-                  <Link to="/states" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">All States</Link>
-                  <Link to="/state/MD" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Maryland Pilot</Link>
-                  <Link to="/dodea" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">DoDEA Schools</Link>
-                  <Link to="/bracket/current" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Playoff Bracket</Link>
-                  <Link to="/leaderboard" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Leaderboard</Link>
-                  <div className="border-t border-white/10 my-1"></div>
-                  <Link to="/find-schools" onClick={() => setShowCompetitionDropdown(false)} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors">Find Schools</Link>
-                </div>
-              )}
-            </div>
-          </div>
-          <Link 
-            to="/register/school-admin" 
-            className="bg-gradient-to-r from-[#4361ee] to-[#f72585] px-6 py-2 rounded-full font-semibold hover:opacity-90 transition-opacity"
-          >
-            Register Now
-          </Link>
-        </div>
-      </nav>
-
-      {/* Spacer for fixed nav */}
-      <div className="h-20" />
+      <SiteHeader />
 
       {/* Breadcrumb & Language Selector */}
       <section className="py-4 px-6 border-b border-white/10">
@@ -3090,19 +2989,7 @@ export default function TopicPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 px-6 border-t border-white/10">
-        <div className="max-w-7xl mx-auto text-center text-white/50 text-sm">
-          <p>&copy; 2025 World STEM Cup. All rights reserved.</p>
-          <p className="mt-2">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            {' | '}
-            <Link to="/governance" className="hover:text-white transition-colors">Governance</Link>
-            {' | '}
-            <Link to="/governance/data-protection-child-safety" className="hover:text-white transition-colors">Data Protection & Child Safety</Link>
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,0 +1,180 @@
+/* Shared site header and footer: Navigation v1.1 with the menu-consistency update (Product Owner, 2026-12-19).
+   Ported from the approved local demo stylesheet (nav-v1.css). Every rule is scoped to the header (.wsc-header),
+   its mobile panel and registration notice, or the footer (.wsc-footer), so nothing here can change a page body or
+   any page that does not render these components. The two html classes are set and removed by SiteHeader itself.
+   Official palette: Primary Navy #06183B, Deep Navy #04132F, Championship Gold #FFD044, White, Warm Background #FCFAF5. */
+
+.wsc-header,.wsc-footer{
+  --nv-navy:#06183B; --nv-deep:#04132F; --nv-gold:#FFD044; --nv-white:#FFFFFF; --nv-warm:#FCFAF5;
+  --nv-gold-hover:#FFE07A; --nv-line:rgba(255,208,68,.55); --nv-rule:rgba(255,255,255,.22);
+  --nv-serif:"Source Serif 4 Variable","Source Serif 4",Georgia,"Times New Roman",serif;
+  --nv-sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  font-family:var(--nv-sans);text-align:left;-webkit-font-smoothing:antialiased;
+}
+html.wsc-site{scroll-padding-top:calc(var(--wsc-header-h,200px) + 16px)}
+
+/* ---------- Shared container ---------- */
+.wsc-wrap{max-width:1680px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
+
+/* ---------- Header: top row ---------- */
+.wsc-header{position:sticky;top:0;z-index:50;background:var(--nv-navy);color:var(--nv-white)}
+.wsc-top{border-bottom:3px solid var(--nv-gold)}
+.wsc-top-inner{display:flex;align-items:center;gap:24px;height:clamp(108px,9.4vw,136px)}
+.wsc-brand{display:flex;align-items:center;text-decoration:none;color:var(--nv-white);flex:none;min-width:0}
+.wsc-brand:hover{color:var(--nv-white)}
+.wsc-logo{display:block;flex:none;height:clamp(92px,8.6vw,124px);width:auto;max-width:none;aspect-ratio:1211/1299;min-width:24px;object-fit:contain;background:transparent}
+.wsc-sep{flex:none;width:2px;height:clamp(56px,5.3vw,76px);background:var(--nv-gold);margin:0 clamp(18px,1.8vw,26px) 0 clamp(14px,1.5vw,22px)}
+.wsc-brand-text{display:flex;flex-direction:column;min-width:0}
+.wsc-title{font:700 clamp(38px,4.3vw,62px)/1 var(--nv-serif);letter-spacing:-.01em;color:var(--nv-white);white-space:nowrap}
+.wsc-subtitle{font:600 clamp(12px,1.25vw,18px)/1 var(--nv-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--nv-gold);margin-top:clamp(9px,.83vw,12px);white-space:nowrap}
+.wsc-utility{margin-left:auto;display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);flex:none}
+/* Watch Live: gold text, thin gold outline and a static broadcast icon on navy; same height and radius as Login. */
+.wsc-watch{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 clamp(14px,1.5vw,22px);border:1px solid var(--nv-gold);border-radius:8px;background:var(--nv-navy);color:var(--nv-gold);text-decoration:none;font:600 clamp(16px,1.4vw,20px)/1 var(--nv-sans);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.wsc-watch:hover{background:rgba(255,208,68,.12);border-color:var(--nv-gold-hover);color:var(--nv-gold-hover)}
+.wsc-watch[aria-current="page"]{background:rgba(255,208,68,.12)}
+.wsc-cast{width:1.05em;height:1.05em;flex:none}
+.wsc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 clamp(18px,2.1vw,30px);border-radius:8px;font:600 clamp(16px,1.4vw,20px)/1 var(--nv-sans);text-decoration:none;cursor:pointer;white-space:nowrap;border:2px solid transparent}
+.wsc-btn-outline{border-color:var(--nv-white);color:var(--nv-white);background:transparent}
+.wsc-btn-outline:hover{background:rgba(255,255,255,.1);color:var(--nv-white)}
+.wsc-btn-gold{border-color:var(--nv-gold);background:var(--nv-gold);color:var(--nv-navy)}
+.wsc-btn-gold:hover{background:var(--nv-gold-hover);border-color:var(--nv-gold-hover);color:var(--nv-navy)}
+.wsc-btn-block{width:100%;min-height:54px}
+
+/* Menu button (compact layouts only) */
+.wsc-menu-btn{display:none;margin-left:auto;flex:none;align-items:center;gap:14px;height:56px;padding:0 24px;border:2px solid var(--nv-white);border-radius:10px;background:transparent;color:var(--nv-white);font:600 21px/1 var(--nv-sans);cursor:pointer}
+.wsc-menu-btn:hover{background:rgba(255,255,255,.08)}
+.wsc-burger{position:relative;display:inline-block;width:26px;height:20px;flex:none}
+.wsc-burger i{position:absolute;left:0;right:0;height:2.5px;border-radius:2px;background:currentColor;transition:transform .18s,opacity .18s}
+.wsc-burger i:nth-child(1){top:0}.wsc-burger i:nth-child(2){top:8.75px}.wsc-burger i:nth-child(3){bottom:0}
+.wsc-menu-btn[aria-expanded="true"] .wsc-burger i:nth-child(1){transform:translateY(8.75px) rotate(45deg)}
+.wsc-menu-btn[aria-expanded="true"] .wsc-burger i:nth-child(2){opacity:0}
+.wsc-menu-btn[aria-expanded="true"] .wsc-burger i:nth-child(3){transform:translateY(-8.75px) rotate(-45deg)}
+
+/* ---------- Header: navigation row ---------- */
+.wsc-nav .wsc-primary-list{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0;height:62px;margin:0;padding:0}
+.wsc-nav li{position:relative;flex:none}
+.wsc-nav .top{display:flex;align-items:center;gap:8px;padding:9px clamp(6px,calc(1.6vw - 11px),12px);border-radius:6px;color:var(--nv-white);text-decoration:none;font:500 clamp(15px,1.25vw,18px)/1.2 var(--nv-sans);background:none;border:0;white-space:nowrap;cursor:pointer}
+.wsc-nav .top:hover{color:var(--nv-gold)}
+.wsc-nav .top[aria-current="page"],.wsc-nav .top.section-current{box-shadow:inset 0 -3px 0 var(--nv-gold)}
+.wsc-nav button.top[aria-expanded="true"]{background:var(--nv-gold);color:var(--nv-navy);box-shadow:none}
+.wsc-chev{width:12px;height:8px;flex:none;transition:transform .15s}
+.wsc-nav button.top[aria-expanded="true"] .wsc-chev{transform:rotate(180deg)}
+
+/* Dropdown panel */
+.wsc-dd{display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:270px;margin:0;padding:10px 0;list-style:none;background:var(--nv-white);border-radius:10px;border-top:4px solid var(--nv-gold);box-shadow:0 18px 40px -12px rgba(4,19,47,.45),0 2px 6px rgba(4,19,47,.12);z-index:60}
+.wsc-dd.open{display:block}
+.wsc-nav li.right .wsc-dd{left:auto;right:0}
+.wsc-dd a{display:block;padding:11px 26px;color:var(--nv-navy);text-decoration:none;font:500 17px/1.35 var(--nv-sans);white-space:nowrap}
+.wsc-dd a:hover{background:#F7F0D9;color:var(--nv-navy)}
+.wsc-dd a[aria-current="page"]{font-weight:700;box-shadow:inset 4px 0 0 var(--nv-gold)}
+
+/* Focus rings: visible on navy and on gold */
+.wsc-header :focus-visible,.wsc-footer :focus-visible{outline:none;box-shadow:0 0 0 2px var(--nv-navy),0 0 0 5px var(--nv-gold);border-radius:6px}
+.wsc-header .wsc-btn-gold:focus-visible,.wsc-nav button.top[aria-expanded="true"]:focus-visible{box-shadow:0 0 0 2px var(--nv-navy),0 0 0 5px var(--nv-white)}
+.wsc-dd a:focus-visible{box-shadow:inset 0 0 0 3px var(--nv-navy);border-radius:4px}
+
+/* ---------- Compact navigation (tablet, mobile, and any width where the full layout does not fit) ---------- */
+html.wsc-nav-compact .wsc-nav,html.wsc-nav-compact .wsc-utility{display:none}
+html.wsc-nav-compact .wsc-menu-btn{display:inline-flex}
+html.wsc-nav-compact .wsc-top-inner{height:112px;gap:16px}
+html.wsc-nav-compact .wsc-header .wsc-logo{height:clamp(80px,13.2vw,101px)}
+html.wsc-nav-compact .wsc-sep{height:64px;margin:0 20px 0 18px}
+html.wsc-nav-compact .wsc-title{font-size:clamp(30px,6.5vw,50px)}
+html.wsc-nav-compact .wsc-subtitle{font-size:clamp(10.5px,1.9vw,15.5px);letter-spacing:.2em;margin-top:10px}
+
+@media (max-width:599px){
+  html.wsc-nav-compact .wsc-top-inner{height:84px;gap:10px}
+  html.wsc-nav-compact .wsc-header .wsc-logo{height:71px}
+  html.wsc-nav-compact .wsc-sep{height:46px;margin:0 12px 0 10px}
+  html.wsc-nav-compact .wsc-title{font-size:clamp(19px,6.4vw,27px)}
+  html.wsc-nav-compact .wsc-subtitle{font-size:9px;letter-spacing:.1em;margin-top:6px}
+  .wsc-menu-btn{height:48px;width:48px;padding:0;justify-content:center;border:0}
+  /* Icon-only button: its accessible name comes from aria-label ("Open menu" / "Close menu"), so the text label is not rendered. */
+  .wsc-menu-label{display:none}
+  .wsc-burger{width:30px}
+}
+html.wsc-nav-tight .wsc-header .wsc-subtitle{display:none}
+/* Last safety net (for example a 320 px window with a classic scrollbar): only when the header still does not fit. */
+html.wsc-nav-tight .wsc-header .wsc-title{font-size:min(17px,5.4vw)}
+html.wsc-nav-tight .wsc-header .wsc-sep{margin:0 8px 0 6px}
+@media (max-width:374px){
+  html.wsc-nav-compact .wsc-subtitle{display:none}
+  html.wsc-nav-compact .wsc-header .wsc-logo{height:62px}
+  html.wsc-nav-compact .wsc-sep{height:40px;margin:0 10px 0 8px}
+}
+
+/* ---------- Mobile / tablet menu panel ---------- */
+.wsc-panel{position:fixed;left:0;right:0;top:var(--wsc-panel-top,84px);bottom:0;z-index:49;background:var(--nv-navy);color:var(--nv-white);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wsc-panel[hidden]{display:none}
+.wsc-panel-inner{max-width:760px;margin:0 auto;padding:12px clamp(20px,6vw,40px) 48px}
+.wsc-panel-list{list-style:none;margin:0;padding:0}
+.wsc-panel-list > li{border-bottom:1px solid var(--nv-rule)}
+.wsc-panel a.m,.wsc-panel button.m{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 0;background:none;border:0;color:var(--nv-white);text-decoration:none;font:600 20px/1.25 var(--nv-sans);text-align:left;cursor:pointer}
+.wsc-panel a.m:hover,.wsc-panel button.m:hover{color:var(--nv-gold)}
+.wsc-panel a[aria-current="page"]{color:var(--nv-gold)}
+.wsc-panel a.m.wsc-m-watch{color:var(--nv-gold)}
+.wsc-panel a.m.wsc-m-watch:hover{color:var(--nv-gold-hover)}
+.wsc-panel .wsc-m-watch .wsc-cast{width:22px;height:22px}
+.wsc-plus::before{content:"+";display:inline-block;font:400 26px/1 var(--nv-sans)}
+.wsc-panel button.m[aria-expanded="true"] .wsc-plus::before{content:"\2013"}
+.wsc-panel button.m .wsc-plus{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+.wsc-panel .sub{display:none;padding:0 0 14px 4px}
+.wsc-panel .sub.open{display:block}
+.wsc-panel .sub ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--nv-gold)}
+.wsc-panel .sub a{display:flex;align-items:center;min-height:44px;padding:8px 18px;color:var(--nv-white);text-decoration:none;font:500 17px/1.3 var(--nv-sans)}
+.wsc-panel .sub a:hover{color:var(--nv-gold)}
+.wsc-panel-actions{display:grid;gap:16px;margin-top:32px}
+
+/* ---------- Registration notice dialog (the approved neutral notice) ---------- */
+.wsc-dialog-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,19,47,.62)}
+.wsc-dialog-backdrop[hidden]{display:none}
+.wsc-dialog{width:100%;max-width:480px;padding:32px 28px;text-align:center;background:var(--nv-white);border-radius:14px;border-top:5px solid var(--nv-gold);box-shadow:0 24px 60px -20px rgba(4,19,47,.6)}
+.wsc-dialog-title{font:600 24px/1.3 var(--nv-serif);color:var(--nv-navy);margin:0 0 14px}
+.wsc-dialog-text{font:400 17px/1.55 var(--nv-sans);color:#3B475E;margin:0 0 24px}
+.wsc-dialog-close{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;border-radius:10px;border:2px solid var(--nv-navy);background:var(--nv-navy);color:var(--nv-white);font:600 18px/1 var(--nv-sans);cursor:pointer}
+.wsc-dialog-close:hover{background:#0B2557;border-color:#0B2557}
+
+/* ---------- Footer ---------- */
+.wsc-footer{background:var(--nv-deep);color:var(--nv-white);border-top:5px solid var(--nv-gold);padding:56px 0 36px}
+.wsc-fbrand-row{padding-bottom:40px;border-bottom:1px solid var(--nv-line);margin-bottom:44px}
+.wsc-fbrand{display:inline-flex}
+.wsc-footer .wsc-fbrand .wsc-logo{height:168px}
+.wsc-fbrand .wsc-sep{height:100px;margin:0 36px 0 30px}
+.wsc-fbrand .wsc-title{font-size:62px}
+.wsc-fbrand .wsc-subtitle{font-size:20px;letter-spacing:.24em;margin-top:16px}
+.wsc-fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+.wsc-fcol h2{font:700 19px/1.2 var(--nv-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--nv-gold);margin:0 0 20px}
+.wsc-fcol ul{list-style:none;margin:0;padding:0}
+.wsc-fcol li + li{margin-top:14px}
+.wsc-fcol a{color:var(--nv-white);text-decoration:none;font:400 18px/1.35 var(--nv-sans)}
+.wsc-fcol a:hover{color:var(--nv-gold);text-decoration:underline;text-underline-offset:4px}
+.wsc-fbottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 32px;border-top:1px solid var(--nv-line);margin-top:52px;padding-top:28px;font:400 18px/1.4 var(--nv-sans)}
+
+@media (max-width:1180px){
+  .wsc-fcols{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+  .wsc-footer .wsc-fbrand .wsc-logo{height:132px}
+  .wsc-fbrand .wsc-sep{height:80px;margin:0 28px 0 24px}
+  .wsc-fbrand .wsc-title{font-size:48px}
+  .wsc-fbrand .wsc-subtitle{font-size:15px}
+}
+/* Footer logo in compact layouts: +20% of the v1.0 size at each width (v1.1). */
+html.wsc-nav-compact .wsc-footer .wsc-fbrand .wsc-logo{height:clamp(84px,13.8vw,106px)}
+@media (max-width:640px){
+  .wsc-footer{padding:40px 0 28px}
+  .wsc-fbrand-row{padding-bottom:28px;margin-bottom:32px}
+  .wsc-fbrand .wsc-sep{height:52px;margin:0 14px 0 12px}
+  .wsc-fbrand .wsc-title{font-size:clamp(22px,7vw,30px)}
+  .wsc-fbrand .wsc-subtitle{font-size:9.5px;letter-spacing:.12em;margin-top:8px}
+  .wsc-fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+  .wsc-fcol h2{font-size:16px;margin-bottom:14px}
+  .wsc-fcol a{font-size:16px}
+  .wsc-fcol li + li{margin-top:12px}
+  .wsc-fbottom{flex-direction:column;align-items:flex-start;font-size:16px;margin-top:40px}
+}
+@media (max-width:599px){html.wsc-nav-compact .wsc-footer .wsc-fbrand .wsc-logo{height:74px}}
+@media (max-width:374px){
+  .wsc-fbrand .wsc-subtitle{display:none}
+  html.wsc-nav-compact .wsc-footer .wsc-fbrand .wsc-logo{height:65px}
+}
+
+@media (prefers-reduced-motion:reduce){.wsc-burger i,.wsc-chev,.wsc-watch{transition:none}}
