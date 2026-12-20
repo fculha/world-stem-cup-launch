@@ -2665,8 +2665,8 @@ export default function TopicPage() {
 
       {/* Breadcrumb & Language Selector */}
       <section className="py-4 px-6 border-b border-white/10">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm">
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm min-w-0">
             <Link to="/students/study-practice" className="text-white/50 hover:text-white transition-colors">
               Study & Practice
             </Link>
@@ -2690,7 +2690,7 @@ export default function TopicPage() {
               <ChevronDown className={`w-3 h-3 transition-transform ${showLanguageDropdown ? 'rotate-180' : ''}`} />
             </button>
             {showLanguageDropdown && (
-              <div className="absolute top-full right-0 mt-2 w-40 bg-[#16213e] border border-white/10 rounded-lg shadow-xl py-2 z-50">
+              <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-40 bg-[#16213e] border border-white/10 rounded-lg shadow-xl py-2 z-50">
                 {languages.map(lang => (
                   <button
                     key={lang.code}
@@ -2720,11 +2720,11 @@ export default function TopicPage() {
             <div className={`p-3 rounded-xl bg-gradient-to-r ${subjectInfo?.color || 'from-blue-500 to-blue-700'}`}>
               <Icon className="w-6 h-6 text-white" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-sm text-white/50 mb-1">
                 Grade {grade} • {subjectInfo?.name}
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold">
+              <h1 className="text-2xl md:text-3xl font-bold break-words">
                 {selectedLanguage === 'en' ? content.titleEn : content.title}
               </h1>
               {selectedLanguage !== 'en' && (
@@ -2736,7 +2736,7 @@ export default function TopicPage() {
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-2 mb-6">
+          <div className="flex flex-wrap gap-2 mb-6">
             <button
               onClick={() => setActiveTab('concept')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${

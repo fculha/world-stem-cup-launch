@@ -9,7 +9,7 @@ export default function SiteFooter() {
   return (
     <footer className="wsc-footer">
       <div className="wsc-wrap">
-        <div className="wsc-fbrand-row"><Brand className="wsc-fbrand" /></div>
+        <div className="wsc-fbrand-row"><Brand className="wsc-fbrand" variant="footer" /></div>
         <nav className="wsc-fcols" aria-label="Footer">
           {FOOTER_COLUMNS.map((c) => (
             <div className="wsc-fcol" key={c.title}>
