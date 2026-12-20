@@ -74,6 +74,30 @@ const TIER_INFO = [
   }
 ];
 
+/* Security RC 2026-12-19: server errors are turned into readable text. FastAPI returns a list for validation errors
+   (422), which previously could not be rendered; 429 is the inquiry rate limit. */
+async function describeSubmitError(response: Response): Promise<string> {
+  if (response.status === 429) return 'Too many inquiries have been sent recently. Please try again later.';
+  if (response.status === 413) return 'The request is too large. Please shorten the message.';
+  try {
+    const data = await response.json();
+    if (typeof data?.detail === 'string') return data.detail;
+    if (Array.isArray(data?.detail)) {
+      const messages = data.detail
+        .map((d: { msg?: unknown; loc?: unknown }) => {
+          const msg = typeof d?.msg === 'string' ? d.msg.replace(/^Value error, /, '') : '';
+          const field = Array.isArray(d?.loc) ? String(d.loc[d.loc.length - 1]).replace(/_/g, ' ') : '';
+          return msg ? (field && !msg.toLowerCase().includes(field) ? `${field}: ${msg}` : msg) : '';
+        })
+        .filter(Boolean);
+      if (messages.length) return 'Please check the form: ' + messages.join('; ');
+    }
+  } catch {
+    /* non-JSON body */
+  }
+  return 'Failed to submit sponsorship request. Please try again later.';
+}
+
 export default function SponsorsPage() {
   const [transparencyData, setTransparencyData] = useState<TransparencySummary | null>(null);
   const [loading, setLoading] = useState(true);
@@ -86,10 +110,13 @@ export default function SponsorsPage() {
     amount_cents: 0,
     public_display: true,
     display_label: '',
-    message: ''
+    message: '',
+    wsc_form_check: ''
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  // Set when the server reports an identical inquiry was already received (nothing new stored).
+  const [repeatNotice, setRepeatNotice] = useState('');
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
@@ -114,6 +141,7 @@ export default function SponsorsPage() {
     e.preventDefault();
     setSubmitting(true);
     setSubmitError('');
+    setRepeatNotice('');
 
     try {
       const response = await fetch(`${API_URL}/api/public/sponsorship/request`, {
@@ -124,7 +152,12 @@ export default function SponsorsPage() {
         body: JSON.stringify(formData)
       });
 
-      if (response.ok) {
+      const result = response.ok ? await response.json().catch(() => ({})) : null;
+      if (response.ok && result && result.duplicate === true) {
+        setRepeatNotice(typeof result.message === 'string' ? result.message
+          : 'We already received this exact inquiry, so no second copy was created.');
+      } else if (response.ok) {
+        setRepeatNotice('');
         setSubmitSuccess(true);
         setFormData({
           organization_name: '',
@@ -135,11 +168,11 @@ export default function SponsorsPage() {
           amount_cents: 0,
           public_display: true,
           display_label: '',
-          message: ''
+          message: '',
+          wsc_form_check: ''
         });
       } else {
-        const data = await response.json();
-        setSubmitError(data.detail || 'Failed to submit sponsorship request');
+        setSubmitError(await describeSubmitError(response));
       }
     } catch (error) {
       setSubmitError('Network error. Please try again.');
@@ -529,6 +562,19 @@ export default function SponsorsPage() {
                 </div>
               )}
 
+              {repeatNotice && (
+                <div role="status" data-testid="sponsor-repeat-notice" style={{
+                  background: 'rgba(245, 158, 11, 0.1)',
+                  border: '1px solid rgba(245, 158, 11, 0.35)',
+                  borderRadius: '0.5rem',
+                  padding: '1rem',
+                  marginBottom: '1.5rem',
+                  color: '#fbbf24'
+                }}>
+                  {repeatNotice}
+                </div>
+              )}
+
               <div style={{ marginBottom: '1.5rem' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>
                   Organization Name *
@@ -537,6 +583,7 @@ export default function SponsorsPage() {
                   type="text"
                   required
                   value={formData.organization_name}
+                  maxLength={255}
                   onChange={(e) => setFormData({ ...formData, organization_name: e.target.value })}
                   style={{
                     width: '100%',
@@ -560,6 +607,7 @@ export default function SponsorsPage() {
                     type="text"
                     required
                     value={formData.country}
+                    maxLength={100}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                     style={{
                       width: '100%',
@@ -581,6 +629,7 @@ export default function SponsorsPage() {
                     type="text"
                     required
                     value={formData.contact_person}
+                    maxLength={200}
                     onChange={(e) => setFormData({ ...formData, contact_person: e.target.value })}
                     style={{
                       width: '100%',
@@ -604,6 +653,7 @@ export default function SponsorsPage() {
                   type="email"
                   required
                   value={formData.contact_email}
+                  maxLength={254}
                   onChange={(e) => setFormData({ ...formData, contact_email: e.target.value })}
                   style={{
                     width: '100%',
@@ -652,6 +702,7 @@ export default function SponsorsPage() {
                     type="number"
                     required
                     min="1"
+                    max="1000000000"
                     value={formData.amount_cents / 100 || ''}
                     onChange={(e) => setFormData({ ...formData, amount_cents: parseInt(e.target.value) * 100 || 0 })}
                     style={{
@@ -688,6 +739,7 @@ export default function SponsorsPage() {
                   <input
                     type="text"
                     value={formData.display_label}
+                    maxLength={120}
                     onChange={(e) => setFormData({ ...formData, display_label: e.target.value })}
                     style={{
                       width: '100%',
@@ -709,6 +761,7 @@ export default function SponsorsPage() {
                 </label>
                 <textarea
                   value={formData.message}
+                  maxLength={5000}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={4}
                   style={{
@@ -723,6 +776,20 @@ export default function SponsorsPage() {
                   }}
                   placeholder="Any additional information or questions..."
                 />
+              </div>
+
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
+                <label>
+                  Leave this field empty
+                  <input
+                    type="text"
+                    name="wsc_form_check"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.wsc_form_check}
+                    onChange={(e) => setFormData({ ...formData, wsc_form_check: e.target.value })}
+                  />
+                </label>
               </div>
 
               <button

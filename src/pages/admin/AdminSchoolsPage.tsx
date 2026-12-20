@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Trophy, LogOut, ArrowLeft, School, CheckCircle, XCircle, Eye, Search, Filter } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { API_URL } from '../../lib/api';
+import SafeExternalLink from '../../components/SafeExternalLink';
 
 interface SchoolData {
   id: number;
@@ -254,9 +255,7 @@ export default function AdminSchoolsPage() {
                     <td className="px-6 py-4">
                       <p className="font-medium">{school.name}</p>
                       {school.website && (
-                        <a href={school.website} target="_blank" rel="noopener noreferrer" className="text-sm text-[#4361ee] hover:underline">
-                          {school.website}
-                        </a>
+                        <SafeExternalLink value={school.website} className="text-sm text-[#4361ee] hover:underline" />
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -341,9 +340,7 @@ export default function AdminSchoolsPage() {
                 {selectedSchool.website && (
                   <div>
                     <p className="text-white/60 text-sm">Website</p>
-                    <a href={selectedSchool.website} target="_blank" rel="noopener noreferrer" className="text-[#4361ee] hover:underline">
-                      {selectedSchool.website}
-                    </a>
+                    <SafeExternalLink value={selectedSchool.website} className="text-[#4361ee] hover:underline" />
                   </div>
                 )}
                 {selectedSchool.phone && (

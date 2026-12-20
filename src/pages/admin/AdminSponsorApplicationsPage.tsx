@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Trophy, LogOut, ArrowLeft, FileText, CheckCircle, XCircle, Eye, Filter, Clock, Mail } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { API_URL } from '../../lib/api';
+import SafeExternalLink from '../../components/SafeExternalLink';
 
 interface ApplicationData {
   id: number;
@@ -257,9 +258,7 @@ export default function AdminSponsorApplicationsPage() {
                     <td className="px-6 py-4">
                       <p className="font-medium">{application.company_name}</p>
                       {application.website && (
-                        <a href={application.website} target="_blank" rel="noopener noreferrer" className="text-sm text-[#4361ee] hover:underline">
-                          {application.website}
-                        </a>
+                        <SafeExternalLink value={application.website} className="text-sm text-[#4361ee] hover:underline" />
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -371,9 +370,7 @@ export default function AdminSponsorApplicationsPage() {
                 {selectedApplication.website && (
                   <div>
                     <p className="text-white/60 text-sm">Website</p>
-                    <a href={selectedApplication.website} target="_blank" rel="noopener noreferrer" className="text-[#4361ee] hover:underline">
-                      {selectedApplication.website}
-                    </a>
+                    <SafeExternalLink value={selectedApplication.website} className="text-[#4361ee] hover:underline" />
                   </div>
                 )}
                 {selectedApplication.message && (
