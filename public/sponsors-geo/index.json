@@ -1,0 +1,480 @@
+{
+ "KEN": {
+  "levels": [
+   "County",
+   "Constituency (electoral unit)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/KEN.json",
+    "count": 47,
+    "bytes": 91315,
+    "source": "RCMRD GeoPortal, Africa GeoPortal",
+    "license": "Public Domain",
+    "licenseSource": "https://rcmrd.africageoportal.com/datasets/africageoportal::kenya-county-boundaries/about",
+    "sourceUpdated": "Thu Jan 19 07:31:04 2023",
+    "boundaryYear": "2020",
+    "geoBoundariesId": "KEN-ADM1-32016919",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KEN/ADM1/geoBoundaries-KEN-ADM1_simplified.geojson"
+   },
+   "ADM2": {
+    "path": "/sponsors-geo/adm2/KEN/{parent}.json",
+    "count": 290,
+    "bytes": 347030,
+    "source": "IEBC, OCHA ROSEA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "licenseSource": "https://data.humdata.org/dataset/ken-administrative-boundaries",
+    "sourceUpdated": "Thu Jan 19 07:31:04 2023",
+    "boundaryYear": "2020",
+    "geoBoundariesId": "KEN-ADM2-3690345",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KEN/ADM2/geoBoundaries-KEN-ADM2_simplified.geojson"
+   }
+  },
+  "adm2Parents": [
+   "KEN-1-001",
+   "KEN-1-002",
+   "KEN-1-003",
+   "KEN-1-004",
+   "KEN-1-005",
+   "KEN-1-006",
+   "KEN-1-007",
+   "KEN-1-008",
+   "KEN-1-009",
+   "KEN-1-010",
+   "KEN-1-011",
+   "KEN-1-012",
+   "KEN-1-013",
+   "KEN-1-014",
+   "KEN-1-015",
+   "KEN-1-016",
+   "KEN-1-017",
+   "KEN-1-018",
+   "KEN-1-019",
+   "KEN-1-020",
+   "KEN-1-021",
+   "KEN-1-022",
+   "KEN-1-023",
+   "KEN-1-024",
+   "KEN-1-025",
+   "KEN-1-026",
+   "KEN-1-027",
+   "KEN-1-028",
+   "KEN-1-029",
+   "KEN-1-030",
+   "KEN-1-031",
+   "KEN-1-032",
+   "KEN-1-033",
+   "KEN-1-034",
+   "KEN-1-035",
+   "KEN-1-036",
+   "KEN-1-037",
+   "KEN-1-038",
+   "KEN-1-039",
+   "KEN-1-040",
+   "KEN-1-041",
+   "KEN-1-042",
+   "KEN-1-043",
+   "KEN-1-044",
+   "KEN-1-045",
+   "KEN-1-046",
+   "KEN-1-047"
+  ]
+ },
+ "TUR": {
+  "levels": [
+   "Province",
+   "District"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/TUR.json",
+    "count": 81,
+    "bytes": 226080,
+    "source": "Open Street Map",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "sourceUpdated": "Thu Aug 31 09:55:30 2023",
+    "boundaryYear": "2021",
+    "geoBoundariesId": "TUR-ADM1-25984515",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/TUR/ADM1/geoBoundaries-TUR-ADM1_simplified.geojson"
+   },
+   "ADM2": {
+    "path": "/sponsors-geo/adm2/TUR/{parent}.json",
+    "count": 973,
+    "bytes": 1193164,
+    "source": "OpenStreetMap, OSM Boundaries",
+    "license": "Open Data Commons Open Database License 1.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "sourceUpdated": "Thu Jan 19 07:31:04 2023",
+    "boundaryYear": "2021",
+    "geoBoundariesId": "TUR-ADM2-54988432",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/TUR/ADM2/geoBoundaries-TUR-ADM2_simplified.geojson"
+   }
+  },
+  "adm2Parents": [
+   "TUR-1-001",
+   "TUR-1-002",
+   "TUR-1-003",
+   "TUR-1-004",
+   "TUR-1-005",
+   "TUR-1-006",
+   "TUR-1-007",
+   "TUR-1-008",
+   "TUR-1-009",
+   "TUR-1-010",
+   "TUR-1-011",
+   "TUR-1-012",
+   "TUR-1-013",
+   "TUR-1-014",
+   "TUR-1-015",
+   "TUR-1-016",
+   "TUR-1-017",
+   "TUR-1-018",
+   "TUR-1-019",
+   "TUR-1-020",
+   "TUR-1-021",
+   "TUR-1-022",
+   "TUR-1-023",
+   "TUR-1-024",
+   "TUR-1-025",
+   "TUR-1-026",
+   "TUR-1-027",
+   "TUR-1-028",
+   "TUR-1-029",
+   "TUR-1-030",
+   "TUR-1-031",
+   "TUR-1-032",
+   "TUR-1-033",
+   "TUR-1-034",
+   "TUR-1-035",
+   "TUR-1-036",
+   "TUR-1-037",
+   "TUR-1-038",
+   "TUR-1-039",
+   "TUR-1-040",
+   "TUR-1-041",
+   "TUR-1-042",
+   "TUR-1-043",
+   "TUR-1-044",
+   "TUR-1-045",
+   "TUR-1-046",
+   "TUR-1-047",
+   "TUR-1-048",
+   "TUR-1-049",
+   "TUR-1-050",
+   "TUR-1-051",
+   "TUR-1-052",
+   "TUR-1-053",
+   "TUR-1-054",
+   "TUR-1-055",
+   "TUR-1-056",
+   "TUR-1-057",
+   "TUR-1-058",
+   "TUR-1-059",
+   "TUR-1-060",
+   "TUR-1-061",
+   "TUR-1-062",
+   "TUR-1-063",
+   "TUR-1-064",
+   "TUR-1-065",
+   "TUR-1-066",
+   "TUR-1-067",
+   "TUR-1-068",
+   "TUR-1-069",
+   "TUR-1-070",
+   "TUR-1-071",
+   "TUR-1-072",
+   "TUR-1-073",
+   "TUR-1-074",
+   "TUR-1-075",
+   "TUR-1-076",
+   "TUR-1-077",
+   "TUR-1-078",
+   "TUR-1-079",
+   "TUR-1-080",
+   "TUR-1-081"
+  ]
+ },
+ "USA": {
+  "levels": [
+   "State or territory",
+   "School district (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/USA.json",
+    "count": 56,
+    "bytes": 184101,
+    "source": "United States Census Bureau",
+    "license": "Public Domain",
+    "licenseSource": "https://www.census.gov/data/software/x13as/disclaimer.html",
+    "sourceUpdated": "Tue Oct 15 10:35:46 2024",
+    "boundaryYear": "2018",
+    "geoBoundariesId": "USA-ADM1-70603926",
+    "geoBoundariesBuild": "Nov 06, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/USA/ADM1/geoBoundaries-USA-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "GHA": {
+  "levels": [
+   "Region",
+   "District (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/GHA.json",
+    "count": 16,
+    "bytes": 47048,
+    "source": "Open Street Map",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "sourceUpdated": "Thu Jan 19 07:31:04 2023",
+    "boundaryYear": "2021",
+    "geoBoundariesId": "GHA-ADM1-69750345",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/GHA/ADM1/geoBoundaries-GHA-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "UGA": {
+  "levels": [
+   "Region",
+   "District"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/UGA.json",
+    "count": 4,
+    "bytes": 41036,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "sourceUpdated": "Thu Jan 19 07:31:04 2023",
+    "boundaryYear": "2017",
+    "geoBoundariesId": "UGA-ADM1-17295835",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UGA/ADM1/geoBoundaries-UGA-ADM1_simplified.geojson"
+   },
+   "ADM2": {
+    "path": "/sponsors-geo/adm2/UGA/{parent}.json",
+    "count": 151,
+    "bytes": 151966,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Public Domain",
+    "licenseSource": "https://commons.wikimedia.org/wiki/File:Uganda_counties.png",
+    "sourceUpdated": "Sun Mar 26 09:13:39 2023",
+    "boundaryYear": "2006",
+    "geoBoundariesId": "UGA-ADM2-47994165",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UGA/ADM2/geoBoundaries-UGA-ADM2_simplified.geojson"
+   }
+  },
+  "adm2Parents": [
+   "UGA-1-001",
+   "UGA-1-002",
+   "UGA-1-003",
+   "UGA-1-004"
+  ]
+ },
+ "TZA": {
+  "levels": [
+   "Region",
+   "District (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/TZA.json",
+    "count": 31,
+    "bytes": 89076,
+    "source": "Tanzania National Bureau of Statistics",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "licenseSource": "https://www.nbs.go.tz/nbs/takwimu/references/Licence-Agreement-NBS.pdf",
+    "sourceUpdated": "Mon Nov 11 10:54:40 2024",
+    "boundaryYear": "2019",
+    "geoBoundariesId": "TZA-ADM1-24199039",
+    "geoBoundariesBuild": "Nov 06, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/TZA/ADM1/geoBoundaries-TZA-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "NGA": {
+  "levels": [
+   "State",
+   "Local Government Area (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/NGA.json",
+    "count": 37,
+    "bytes": 80530,
+    "source": "GRID3",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "licenseSource": "https://data.grid3.org/datasets/grid3-nigeria-state-boundaries/explore?location=8.992006%2C8.685290%2C6.82",
+    "sourceUpdated": "Sun Feb 26 12:26:14 2023",
+    "boundaryYear": "2022",
+    "geoBoundariesId": "NGA-ADM1-27671186",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM1/geoBoundaries-NGA-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "IND": {
+  "levels": [
+   "State or union territory",
+   "District (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/IND.json",
+    "count": 36,
+    "bytes": 224915,
+    "source": "DataMeet India community",
+    "license": "Creative Commons Attribution 2.5 India (CC BY 2.5 IN)",
+    "licenseSource": "https://projects.datameet.org/maps/states/",
+    "sourceUpdated": "Mon Nov 11 12:52:47 2024",
+    "boundaryYear": "2011",
+    "geoBoundariesId": "IND-ADM1-93758946",
+    "geoBoundariesBuild": "Nov 06, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IND/ADM1/geoBoundaries-IND-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "BRA": {
+  "levels": [
+   "State",
+   "Municipality (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/BRA.json",
+    "count": 27,
+    "bytes": 82471,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Creative Commons Attribution 2.5 Generic",
+    "licenseSource": "https://commons.wikimedia.org/wiki/File:Brazil_States.svg",
+    "sourceUpdated": "Mon Apr 17 21:17:52 2023",
+    "boundaryYear": "2006",
+    "geoBoundariesId": "BRA-ADM1-14911670",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BRA/ADM1/geoBoundaries-BRA-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "IDN": {
+  "levels": [
+   "Province",
+   "Regency or city (boundaries not loaded)"
+  ],
+  "files": {
+   "ADM1": {
+    "path": "/sponsors-geo/adm1/IDN.json",
+    "count": 34,
+    "bytes": 175927,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "sourceUpdated": "Thu Jan 19 07:31:04 2023",
+    "boundaryYear": "2017",
+    "geoBoundariesId": "IDN-ADM1-65028918",
+    "geoBoundariesBuild": "Nov 02, 2026",
+    "downloadUrl": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IDN/ADM1/geoBoundaries-IDN-ADM1_simplified.geojson"
+   }
+  }
+ },
+ "_nameCorrections": [
+  {
+   "country": "KEN",
+   "source": "Tharaka",
+   "shown": "Tharaka-Nithi"
+  },
+  {
+   "country": "TZA",
+   "source": "Dar-es-salaam",
+   "shown": "Dar es Salaam"
+  },
+  {
+   "country": "TZA",
+   "source": "Mtwara region geometry",
+   "shown": "Removed 10 stray polygon(s) north of 6°S that overlap the Mwanza region"
+  },
+  {
+   "country": "BRA",
+   "source": "Amapa",
+   "shown": "Amapá"
+  },
+  {
+   "country": "BRA",
+   "source": "Para",
+   "shown": "Pará"
+  },
+  {
+   "country": "BRA",
+   "source": "Maranhao",
+   "shown": "Maranhão"
+  },
+  {
+   "country": "BRA",
+   "source": "Ceara",
+   "shown": "Ceará"
+  },
+  {
+   "country": "BRA",
+   "source": "Rio Granda do Norte",
+   "shown": "Rio Grande do Norte"
+  },
+  {
+   "country": "BRA",
+   "source": "Paraiba",
+   "shown": "Paraíba"
+  },
+  {
+   "country": "BRA",
+   "source": "Piaui",
+   "shown": "Piauí"
+  },
+  {
+   "country": "BRA",
+   "source": "Rondonia",
+   "shown": "Rondônia"
+  },
+  {
+   "country": "BRA",
+   "source": "Goias",
+   "shown": "Goiás"
+  },
+  {
+   "country": "BRA",
+   "source": "Espirito Santo",
+   "shown": "Espírito Santo"
+  },
+  {
+   "country": "BRA",
+   "source": "Rio de Jeneiro",
+   "shown": "Rio de Janeiro"
+  },
+  {
+   "country": "BRA",
+   "source": "Sao Paulo",
+   "shown": "São Paulo"
+  },
+  {
+   "country": "BRA",
+   "source": "Parana",
+   "shown": "Paraná"
+  }
+ ],
+ "_world": {
+  "source": "Natural Earth 4.1.0 Admin 0 countries, via world-atlas 2.0.2 (TopoJSON)",
+  "license": "Public domain (Natural Earth); world-atlas packaging ISC",
+  "files": {
+   "overview": "/sponsors-geo/countries-110m.json",
+   "detail": "/sponsors-geo/countries-50m.json"
+  },
+  "note": "Natural Earth shows de facto boundaries; inclusion of a boundary does not imply any position on disputed territories."
+ }
+}

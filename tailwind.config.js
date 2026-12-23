@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: ["class"],
-    content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+    content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}", "!./src/pages/sponsors/engine/**"], // the Sponsors engine is plain HTML strings styled by its own scoped CSS: kept out of the global utility scan
   theme: {
   	extend: {
   		borderRadius: {

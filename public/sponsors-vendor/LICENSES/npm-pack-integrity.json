@@ -1,0 +1,23 @@
+[
+  {
+    "id": "leaflet@1.9.4",
+    "filename": "leaflet-1.9.4.tgz",
+    "size": 869361,
+    "shasum": "23fae724e282fa25745aff82ca4d394748db7d8d",
+    "integrity": "sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA=="
+  },
+  {
+    "id": "topojson-client@3.1.0",
+    "filename": "topojson-client-3.1.0.tgz",
+    "size": 15911,
+    "shasum": "22e8b1ed08a2b922feeb4af6f53b6ef09a467b99",
+    "integrity": "sha512-605uxS6bcYxGXw9qi62XyrV6Q3xwbndjachmNxu8HWTtVPxZfEJN9fd/SZS1Q54Sn2y0TMyMxFj/cJINqGHrKw=="
+  },
+  {
+    "id": "world-atlas@2.0.2",
+    "filename": "world-atlas-2.0.2.tgz",
+    "size": 2277546,
+    "shasum": "4bca4a578f3a413bd409c3f07f2054fe7375824f",
+    "integrity": "sha512-IXfV0qwlKXpckz1FhwXVwKRjiIhOnWttOskm5CtxMsjgE/MXAYRHWJqgXOpM8IkcPBoXnyTU5lFHcYa5ChG0LQ=="
+  }
+]

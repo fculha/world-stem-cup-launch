@@ -117,7 +117,7 @@ export default function AppRouter() {
                                                                                 <Route path="/education-fund" element={<EducationFundPage />} />
                                                                                 <Route path="/education-fund/why-fund-world-stem-cup" element={<WhyFundWorldStemCupPage />} />
                                                                                 <Route path="/education-fund/digital-access" element={<DigitalAccessPage />} />
-                                                                                <Route path="/sponsors" element={<SponsorsPage />} />
+                                                                                <Route path="/sponsors/*" element={<SponsorsPage />} />
                                                                                 {/* Governance Routes */}
                                                                                 <Route path="/governance" element={<GovernancePage />} />
                                                                                 <Route path="/governance/academic-independence" element={<AcademicIndependencePage />} />
