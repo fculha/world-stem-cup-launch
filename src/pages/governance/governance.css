@@ -1,0 +1,26 @@
+/* Governance pages: focus and hover states that inline styles cannot express. Every rule is scoped to .gov. */
+.gov a:focus-visible { outline: 2px solid #C5A46D; outline-offset: 3px; border-radius: 4px; }
+.gov .gov-btn { transition: background-color .15s, color .15s, border-color .15s; }
+.gov .gov-btn-outline:hover { background-color: rgba(197, 164, 109, 0.18) !important; }
+.gov .gov-btn-solid:hover { background-color: #D4B887 !important; border-color: #D4B887 !important; }
+.gov .gov-link { text-underline-offset: 3px; }
+.gov .gov-link:hover { color: #C5A46D !important; text-decoration: underline !important; }
+@media (max-width: 480px) {
+  .gov .gov-pdf-actions { flex-direction: column; align-items: stretch; }
+  .gov .gov-pdf-actions .gov-btn { justify-content: center; }
+}
+/* The status-label key: label above its explanation on phones. */
+@media (max-width: 480px) {
+  .gov .gov-status-key { grid-template-columns: 1fr !important; row-gap: 0.25rem !important; }
+  .gov .gov-status-key dd { margin-bottom: 0.65rem !important; }
+}
+/* Item 5: on narrow screens a table becomes stacked cards, so every column (including "Status") stays visible.
+   The explicit ARIA roles on the table keep its row/column meaning for screen readers when display changes. */
+@media (max-width: 640px) {
+  .gov .gov-table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .gov .gov-table-wrap table, .gov .gov-table-wrap tbody, .gov .gov-table-wrap tr,
+  .gov .gov-table-wrap tbody th, .gov .gov-table-wrap td { display: block; width: 100%; box-sizing: border-box; }
+  .gov .gov-table-wrap tbody tr { border-bottom: 1px solid rgba(197, 164, 109, 0.35); padding: 0.6rem 0; }
+  .gov .gov-table-wrap tbody th, .gov .gov-table-wrap td { border-bottom: none !important; padding: 0.2rem 0 !important; }
+  .gov .gov-table-wrap td::before { content: attr(data-label); display: block; color: #C5A46D; font-size: 0.8rem; font-weight: 600; }
+}

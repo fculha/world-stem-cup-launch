@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
 import SiteHeader from '../../components/site/SiteHeader';
 import SiteFooter from '../../components/site/SiteFooter';
+import { governanceDoc } from '../../config/governanceDocuments';
+import { EmergencyNote, GovBadge, PageStatusNote, StatusKey, StatusTag } from './GovernanceParts';
+import { GOLD, ON_NAVY, cardStyle, pageStyle } from './governanceStyles';
+import { GOVERNANCE_PRINCIPLES, OVERVIEW } from './governancePublic';
+
+const bodyText = { fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.8 } as const;
+const cardH2 = { fontSize: '1.35rem', fontWeight: 'bold', color: GOLD, margin: '0 0 1rem' } as const;
 
 export default function GovernancePage() {
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #101A32 0%, #192742 50%, #101A32 100%)',
-      color: 'white',
-      fontFamily: 'system-ui, -apple-system, sans-serif'
-    }}>
+    <div className="gov" style={pageStyle}>
       <SiteHeader />
 
       {/* Hero Section */}
@@ -31,21 +33,8 @@ export default function GovernancePage() {
           background: 'radial-gradient(circle, rgba(71, 123, 157, 0.15) 0%, transparent 70%)',
           pointerEvents: 'none'
         }} />
-        
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          background: 'rgba(197, 164, 109, 0.08)',
-          padding: '0.5rem 1rem',
-          borderRadius: '2rem',
-          marginBottom: '1.5rem'
-        }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A46D" strokeWidth="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-          <span style={{ color: '#C5A46D', fontWeight: '500' }}>Trust & Integrity</span>
-        </div>
+
+        <GovBadge>Trust & Integrity</GovBadge>
 
         <h1 style={{
           fontSize: 'clamp(2.5rem, 5vw, 4rem)',
@@ -54,26 +43,27 @@ export default function GovernancePage() {
           lineHeight: 1.2
         }}>
           Governance &<br />
-          <span style={{ color: '#C5A46D' }}>Transparency</span>
+          <span style={{ color: GOLD }}>Transparency</span>
         </h1>
-        
+
         <p style={{
           fontSize: '1.35rem',
           color: 'rgba(255,255,255,0.85)',
           maxWidth: '750px',
-          margin: '0 auto 2rem',
+          margin: '0 auto 1.25rem',
           lineHeight: 1.8
         }}>
-          World STEM Cup Education Foundation is committed to academic independence, ethical governance, 
-          transparency, and the protection of students worldwide.
+          {OVERVIEW.heroLead}
+        </p>
+        <p data-page-intro style={{ fontSize: '1.05rem', color: ON_NAVY, maxWidth: '750px', margin: '0 auto 2rem', lineHeight: 1.75 }}>
+          {OVERVIEW.intro}
         </p>
 
-        {/* Download Buttons */}
-        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a 
-            href="/docs/WSC_Organizational_Structure_Governance.pdf" 
-            target="_blank"
-            rel="noopener noreferrer"
+        {/* D-18: the four topics are HTML pages; no draft PDFs are published. */}
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', position: 'relative' }}>
+          <a
+            className="gov-btn gov-btn-outline"
+            href="#pages"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -85,33 +75,31 @@ export default function GovernancePage() {
               borderRadius: '0.5rem',
               textDecoration: 'none',
               fontWeight: '600',
-              fontSize: '0.95rem',
-              transition: 'all 0.2s'
+              fontSize: '0.95rem'
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-            Download Organizational Structure & Governance (PDF)
+            Explore the governance pages
           </a>
         </div>
       </section>
 
-      {/* Governance Documents */}
-      <section style={{
+      {/* Governance pages (the approved four-card design) */}
+      <section id="pages" aria-labelledby="pages-h" style={{
         padding: '4rem 2rem',
         maxWidth: '1000px',
-        margin: '0 auto'
+        margin: '0 auto',
+        scrollMarginTop: '7rem'
       }}>
-        <h2 style={{
+        <h2 id="pages-h" style={{
           fontSize: '2rem',
           fontWeight: 'bold',
           textAlign: 'center',
           marginBottom: '3rem'
         }}>
-          Our Governance Documents
+          Our Governance Pages
         </h2>
 
         <div style={{
@@ -122,31 +110,31 @@ export default function GovernancePage() {
           {[
             {
               title: 'Academic Independence',
-              desc: 'Our commitment to maintaining academic integrity and independence in all competition activities.',
+              desc: governanceDoc('academic-independence').summary,
               link: '/governance/academic-independence',
               icon: '🎓',
-              color: '#C5A46D'
+              color: GOLD
             },
             {
               title: 'Conflict of Interest',
-              desc: 'Public statement on our policies for identifying and managing conflicts of interest.',
+              desc: governanceDoc('conflict-of-interest').summary,
               link: '/governance/conflict-of-interest',
               icon: '⚖️',
-              color: '#C5A46D'
+              color: GOLD
             },
             {
               title: 'Data Protection & Child Safety',
-              desc: 'Our policies for protecting student data and ensuring child safety across all programs.',
+              desc: governanceDoc('data-protection-child-safety').summary,
               link: '/governance/data-protection-child-safety',
               icon: '🛡️',
-              color: '#C5A46D'
+              color: GOLD
             },
             {
               title: 'Organizational Structure',
-              desc: 'Overview of our governance framework, leadership, and organizational accountability.',
+              desc: governanceDoc('organizational-structure').summary,
               link: '/governance/organizational-structure',
               icon: '🏛️',
-              color: '#C5A46D'
+              color: GOLD
             }
           ].map((item, i) => (
             <Link key={i} to={item.link} style={{
@@ -171,12 +159,58 @@ export default function GovernancePage() {
                 fontWeight: '500'
               }}>
                 Learn More
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </span>
             </Link>
           ))}
+        </div>
+        <p data-pages-note style={{ color: ON_NAVY, textAlign: 'center', lineHeight: 1.7, margin: '2rem auto 0', maxWidth: '720px' }}>{OVERVIEW.pagesNote}</p>
+      </section>
+
+      {/* How to read these pages: the four kinds of governance content (item 2). */}
+      <section aria-labelledby="read-h" style={{ padding: '0 clamp(1rem, 4vw, 2rem) 3rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={cardStyle}>
+          <h2 id="read-h" style={cardH2}>How to read these pages</h2>
+          <p style={{ ...bodyText, margin: '0 0 1.25rem' }}>Each section on the Governance pages is labelled with what it describes:</p>
+          <div style={{ marginBottom: '1.5rem' }}><StatusKey /></div>
+          <PageStatusNote />
+        </div>
+      </section>
+
+      {/* Purposes, status-neutral. */}
+      <section aria-labelledby="purpose-h" style={{ padding: '0 clamp(1rem, 4vw, 2rem) 3rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={cardStyle} data-purposes>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 0.75rem', marginBottom: '1rem' }}>
+            <h2 id="purpose-h" style={{ ...cardH2, margin: 0 }}>{OVERVIEW.purposeHeading}</h2>
+            <StatusTag status="objective" />
+          </div>
+          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.8, margin: '0 0 0.75rem' }}>{OVERVIEW.purposeIntro}</p>
+          <ul style={{ listStyleType: 'disc', margin: '0 0 1rem', paddingLeft: '1.4rem', color: 'rgba(255,255,255,0.9)', fontSize: '1.05rem', lineHeight: 1.75 }}>
+            {OVERVIEW.purposes.map((t) => <li key={t} style={{ marginBottom: '0.3rem' }}>{t}</li>)}
+          </ul>
+          <p style={{ fontSize: '0.95rem', color: '#D9DFE9', lineHeight: 1.7, margin: 0 }}>{OVERVIEW.purposeNote}</p>
+        </div>
+      </section>
+
+      {/* Item 7: governance principles prepared for formal review; not adopted procedures. */}
+      <section aria-labelledby="principles-h" data-principles style={{ padding: '0 clamp(1rem, 4vw, 2rem) 2rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={cardStyle}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 0.75rem', marginBottom: '1rem' }}>
+            <h2 id="principles-h" style={{ ...cardH2, margin: 0 }}>{OVERVIEW.principlesHeading}</h2>
+            <StatusTag status="proposed" />
+          </div>
+          <p style={{ ...bodyText, margin: '0 0 1rem' }}>{OVERVIEW.principlesIntro}</p>
+          <ul style={{ listStyleType: 'disc', margin: 0, paddingLeft: '1.4rem', ...bodyText, lineHeight: 1.75 }}>
+            {GOVERNANCE_PRINCIPLES.map((g) => <li key={g.lead} style={{ marginBottom: '0.35rem' }}><strong style={{ color: 'white' }}>{g.lead}</strong> {g.text}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-label="Child safety" style={{ padding: '1rem clamp(1rem, 4vw, 2rem) 4rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={cardStyle}>
+          <EmergencyNote lead={OVERVIEW.emergency.lead} text={OVERVIEW.emergency.text} />
         </div>
       </section>
 
