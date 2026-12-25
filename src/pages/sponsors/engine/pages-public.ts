@@ -478,9 +478,9 @@
       ruled('Procurement principles ' + T.proposed, '<p>Purchases would follow documented quotations, preference for local suppliers and serviceable equipment, conflict-of-interest declarations, and separation between those who approve and those who buy.</p>') +
       ruled('Delivery verification', '<p>The school confirms receipt; an independent reviewer verifies delivery and installation before a contribution is closed as completed.</p>') +
       ruled('Reporting methodology', '<p>Contributions are reported once, in their current state. Pledges and offers under review are never reported as delivered. Aggregate figures never identify students.</p>') +
-      ruled('Conflict-of-interest safeguards', '<p>Coordinators and reviewers declare interests and step aside from decisions about schools or sponsors they are connected to. <a href="/docs/governance/WSC_Conflict_of_Interest_Public_Statement.pdf">Conflict of Interest statement (PDF)</a></p>') +
-      ruled('Academic independence', '<p>The academic committee is independent of sponsorship. <a href="/docs/governance/WSC_Academic_Independence_Statement.pdf">Academic Independence statement (PDF)</a></p>') +
-      ruled('Child protection', '<p>No sponsor has access to individual student records or direct contact with minors. <a href="/docs/governance/WSC_Data_Protection_Child_Safety_Statement.pdf">Data Protection &amp; Child Safety statement (PDF)</a></p>') +
+      ruled('Conflict-of-interest safeguards', '<p>Coordinators and reviewers declare interests and step aside from decisions about schools or sponsors they are connected to. <a href="/governance/conflict-of-interest">Conflict of Interest (Governance page)</a></p>') +
+      ruled('Academic independence', '<p>The academic committee is independent of sponsorship. <a href="/governance/academic-independence">Academic Independence (Governance page)</a></p>') +
+      ruled('Child protection', '<p>No sponsor has access to individual student records or direct contact with minors. <a href="/governance/data-protection-child-safety">Data Protection &amp; Child Safety (Governance page)</a></p>') +
       ruled('Complaints and corrections', '<p>Schools can dispute information about them; sponsors and the public can report concerns. Disputed information is marked as under review until resolved.</p>') +
       '</div>' +
 
