@@ -13,8 +13,8 @@ export default function OrganizationalStructurePage() {
         display: 'inline-flex',
         alignItems: 'center',
         gap: '0.5rem',
-        background: 'rgba(56, 161, 105, 0.2)',
-        border: '1px solid rgba(56, 161, 105, 0.5)',
+        background: 'rgba(197, 164, 109, 0.08)',
+        border: '1px solid rgba(197, 164, 109, 0.5)',
         color: 'white',
         padding: '1rem 2rem',
         borderRadius: '0.5rem',
@@ -36,7 +36,7 @@ export default function OrganizationalStructurePage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%)',
+      background: 'linear-gradient(135deg, #101A32 0%, #192742 50%, #101A32 100%)',
       color: 'white',
       fontFamily: 'system-ui, -apple-system, sans-serif'
     }}>
@@ -46,7 +46,7 @@ export default function OrganizationalStructurePage() {
       <section style={{
         padding: '4rem 2rem',
         textAlign: 'center',
-        background: 'linear-gradient(180deg, rgba(56, 161, 105, 0.15) 0%, transparent 100%)',
+        background: 'linear-gradient(180deg, rgba(71, 123, 157, 0.15) 0%, transparent 100%)',
         position: 'relative',
         overflow: 'hidden'
       }}>
@@ -54,15 +54,15 @@ export default function OrganizationalStructurePage() {
           display: 'inline-flex',
           alignItems: 'center',
           gap: '0.5rem',
-          background: 'rgba(56, 161, 105, 0.2)',
+          background: 'rgba(197, 164, 109, 0.08)',
           padding: '0.5rem 1rem',
           borderRadius: '2rem',
           marginBottom: '1.5rem'
         }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38a169" strokeWidth="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A46D" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
-          <span style={{ color: '#38a169', fontWeight: '500' }}>Governance & Transparency</span>
+          <span style={{ color: '#C5A46D', fontWeight: '500' }}>Governance & Transparency</span>
         </div>
 
         <h1 style={{
@@ -72,7 +72,7 @@ export default function OrganizationalStructurePage() {
           lineHeight: 1.2
         }}>
           Organizational Structure &<br />
-          <span style={{ color: '#ffd700' }}>Governance</span>
+          <span style={{ color: '#C5A46D' }}>Governance</span>
         </h1>
 
         {/* Top Download Button */}
@@ -89,7 +89,7 @@ export default function OrganizationalStructurePage() {
       }}>
         <div style={{
           background: 'rgba(255,255,255,0.03)',
-          border: '1px solid rgba(255,255,255,0.1)',
+          border: '1px solid rgba(255,255,255,0.14)',
           borderRadius: '1.5rem',
           padding: '3rem'
         }}>
@@ -131,7 +131,7 @@ export default function OrganizationalStructurePage() {
         {/* Back to Governance */}
         <div style={{ textAlign: 'center', marginTop: '2rem' }}>
           <Link to="/governance" style={{
-            color: 'rgba(255,255,255,0.7)',
+            color: '#D9DFE9',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
