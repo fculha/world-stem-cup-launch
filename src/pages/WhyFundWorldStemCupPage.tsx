@@ -4,11 +4,11 @@ import SiteFooter from '../components/site/SiteFooter';
 
 export default function WhyFundWorldStemCupPage() {
 
+  /* D-20: the 2025 "Why Fund" PDF (incorrect organisation name, unsupported claims) is archived and no longer public.
+     Until an approved replacement exists, the button leads to the Education Fund page, so it is not labelled as a PDF. */
   const DownloadButton = () => (
-    <a 
-      href="/docs/WSC_Why_Fund_World_STEM_Cup.pdf" 
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to="/education-fund"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -24,13 +24,11 @@ export default function WhyFundWorldStemCupPage() {
         transition: 'all 0.2s'
       }}
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7" />
       </svg>
-      Download PDF
-    </a>
+      Read about the Education Fund
+    </Link>
   );
 
   return (
@@ -101,8 +99,8 @@ export default function WhyFundWorldStemCupPage() {
             lineHeight: 1.8,
             marginBottom: '1.5rem'
           }}>
-            World STEM Cup Education Foundation offers a unique opportunity for donors, foundations, 
-            and grant-makers to support global STEM education through competitive learning.
+            World STEM Cup offers donors, foundations and grant-makers an opportunity to support global
+            STEM education through competitive learning.
           </p>
           
           <p style={{
@@ -111,8 +109,8 @@ export default function WhyFundWorldStemCupPage() {
             lineHeight: 1.8,
             marginBottom: '1.5rem'
           }}>
-            Your investment supports students worldwide, providing access to quality STEM education, 
-            competition resources, and opportunities for academic growth regardless of geographic 
+            Support is intended to help students worldwide gain access to quality STEM education,
+            competition resources and opportunities for academic growth, regardless of geographic
             or economic circumstances.
           </p>
 
@@ -121,8 +119,8 @@ export default function WhyFundWorldStemCupPage() {
             color: 'rgba(255,255,255,0.9)',
             lineHeight: 1.8
           }}>
-            For complete details on funding opportunities, impact metrics, and partnership options, 
-            please download the full document.
+            Funding priorities, partnership options and how support is governed are described on the
+            Education Fund page.
           </p>
         </div>
 

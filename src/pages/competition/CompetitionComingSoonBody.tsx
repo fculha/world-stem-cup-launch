@@ -41,7 +41,7 @@ export default function CompetitionComingSoonBody({ section }: { section: string
 
       <section className="ab-sec ef-close" aria-labelledby="cs-close-h"><div className="wrap"><div>
         <span className="ab-kicker">World STEM Cup</span><h2 id="cs-close-h">How the competition is planned to work</h2>
-        <p className="ef-close-p">The competition format and the Foundation’s approach are described on the pages below.</p></div>
+        <p className="ef-close-p">The competition format and World STEM Cup’s approach are described on the pages below.</p></div>
         <div><div className="ab-cta"><Link className="btn ab-btn-gold" to="/how-it-works">How It Works</Link></div>
           <nav className="ab-more" aria-label="Learn more">{MORE.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</nav>
         </div></div></section>

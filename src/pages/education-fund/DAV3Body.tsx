@@ -37,7 +37,7 @@ const SHOW_SPONSORS_TIER_LINK = false; /* EF-L1 applied here; see the header com
 const SHOW_WHY_FUND_PAGE = false;      /* EF-L2 applied here; see the header comment */
 const EMAIL = 'partners@worldstemcup.com';
 
-/* Verified data only. Every list stays empty until the Foundation has verified the entry (PO decision 9). */
+/* Verified data only. Every list stays empty until World STEM Cup has verified the entry (PO decision 9). */
 const DA_LAYERS: { verifiedCountries: string[]; schools: { name: string; country: string; lon: number; lat: number }[]; deliveries: { country: string; devices: number; date: string }[]; results: string[] } = {
   verifiedCountries: [], /* ISO 3166 alpha-3 codes, e.g. after a signed agreement and confirmed delivery */
   schools: [],           /* published only with the school's permission */
@@ -234,7 +234,7 @@ export default function DAV3Body() {
       <section className="ab-sec da-why" id="da-why" aria-labelledby="da-why-h"><div className="wrap">
         <div className="da-why-grid"><div><Kicker n="01" label="Why access matters" /><h2 id="da-why-h">Talent is everywhere. Access is not.</h2>
           <p className="da-p">Studying, practising and taking part in STEM competition increasingly depend on a computer. Students without one can be capable and motivated, and still be left out.</p></div>
-          <figure className="ef-quote da-quote"><blockquote>“While STEM talent exists everywhere, access to fair, visible, and internationally recognized platforms does not.”</blockquote><figcaption>World STEM Cup Education Foundation, Institutional Catalog</figcaption></figure>
+          <figure className="ef-quote da-quote"><blockquote>“While STEM talent exists everywhere, access to fair, visible, and internationally recognized platforms does not.”</blockquote><figcaption>World STEM Cup</figcaption></figure>
           <figure className="da-art-fig"><HeroArt /></figure>
         </div>
         <h3 className="da-sub">What a computer makes possible</h3>
@@ -308,7 +308,7 @@ export default function DAV3Body() {
       {/* 6. Responsible approach */}
       <section className="ab-sec da-approach" aria-labelledby="da-app-h"><div className="wrap">
         <div className="ab-why-head"><div><span className="ab-kicker">Responsible approach</span><h2 id="da-app-h">How the initiative would work with schools</h2></div>
-          <p>Principles that apply from the start, in line with the Foundation’s published governance.</p></div>
+          <p>Principles intended to apply from the start, in line with the governance principles described on the Governance pages.</p></div>
         <ul className="da-princ">
           {PRINCIPLES.map((p, i) => (
             <li key={p[0]}><span className="ef-cn">{'0' + (i + 1)}</span><h3>{p[0]}</h3><p>{p[1]}</p>{p[2] && <Link className="ps-link ef-link" to={p[2]}>{p[3]}</Link>}</li>
@@ -330,7 +330,7 @@ export default function DAV3Body() {
             <p>Please include:</p><ol><li>Organization name and country</li><li>Contact person</li><li>The kind of support you could offer</li><li>Any region of particular interest</li></ol>
             <a className="btn ab-btn-gold" href={'mailto:' + EMAIL}>Email the partnerships team</a></div>
           <div className="da-terms"><h3>At this stage</h3><ul>
-            <li><b>Expressions of interest only.</b> Any arrangement remains subject to Foundation governance, academic independence and approved funding policies.</li>
+            <li><b>Expressions of interest only.</b> Any arrangement remains subject to World STEM Cup governance, academic independence and approved funding policies.</li>
             <li><b>Equipment donations are not yet accepted.</b> New and professionally refurbished computers will be considered once technical and security standards are defined.</li>
             <li><b>No payments or donations are taken on this website,</b> and no form collects your details.</li>
           </ul></div>
@@ -340,12 +340,12 @@ export default function DAV3Body() {
       {/* 8. Governance and transparency */}
       <section className="ab-sec ab-dark da-trans" id="da-transparency" aria-labelledby="da-tr-h"><div className="wrap">
         <div className="ab-two"><div><Kicker n="06" label="Transparency" /><h2 id="da-tr-h">Governed through the Education Fund</h2></div>
-          <p>The initiative would be funded and reported through the Education Fund, under the same governance as the rest of the Foundation’s work.</p></div>
+          <p>The initiative would be funded and reported through the Education Fund, under the same governance as the rest of World STEM Cup’s work.</p></div>
         <div className="ef-gr da-tr-grid">
           <div className="ef-col"><div className="ef-col-head"><h3>How support would flow</h3><span className="ef-kind">Proposed</span></div>
             <ol className="da-flow">
               <li><b>Sponsors and partners</b><span>Funding, and in future, equipment that meets the standards</span></li>
-              <li><b>World STEM Cup Education Foundation</b><span>Restricted and unrestricted funds are kept separate</span></li>
+              <li><b>World STEM Cup</b><span>Restricted and unrestricted funds to be kept separate</span></li>
               <li><b>Education Fund</b><span>Technology, materials and training categories</span></li>
               <li className="da-flow-end"><b>Digital Access Initiative</b><span>Share of the fund to be set</span></li>
             </ol></div>

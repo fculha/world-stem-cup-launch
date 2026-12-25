@@ -286,13 +286,13 @@ export default function AboutV3Body() {
         <div className="ab-lesson"><p>World STEM Cup is where young minds begin learning the most important lesson of all:</p><blockquote>The future belongs to those who can think together.</blockquote></div>
       </div></section>
 
-      {/* 7. Invitation (C-2: no registration promotion; the catalog is the single primary action) */}
+      {/* 7. Invitation (C-2: no registration promotion). D-20: the 2025 Institutional Catalog is archived; the single primary action leads to Governance until an approved replacement exists. */}
       <section className="ab-sec ab-invite ab-dark" id="ab-invite" aria-labelledby="ab-invite-h"><div className="wrap"><div>
         <Kicker n="06" label="Our invitation" /><h2 id="ab-invite-h" className="sr-only">Our invitation</h2>
         <p className="ab-invite-lines"><span>If you are <em>curious</em>,</span><span>if you <em>love learning</em>,</span><span>if you believe that <em>intelligence is strongest when it is shared</em>,</span><span className="belong">then you belong here.</span></p></div>
         <div className="ab-invite-side"><p>Because the future of Earth — and the future beyond it — will be written by those who learn today how to stand together tomorrow.</p>
-          <div className="ab-cta"><a className="btn ab-btn-gold" href="/docs/WSC_Institutional_Catalog.pdf" target="_blank" rel="noopener">Institutional Catalog (PDF)<span className="sr-only"> (opens in a new tab)</span></a></div>
-          <nav className="ab-more" aria-label="Learn more"><Link to="/how-it-works">How it works</Link><Link to="/students/for-students">For students</Link><Link to="/parents-schools">Parents &amp; Schools</Link><Link to="/governance">Governance</Link></nav>
+          <div className="ab-cta"><Link className="btn ab-btn-gold" to="/governance">Governance &amp; Transparency</Link></div>
+          <nav className="ab-more" aria-label="Learn more"><Link to="/how-it-works">How it works</Link><Link to="/students/for-students">For students</Link><Link to="/parents-schools">Parents &amp; Schools</Link></nav>
         </div></div></section>
     </div>
   );

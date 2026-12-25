@@ -73,6 +73,19 @@ import CompetitionComingSoonPage from './pages/competition/CompetitionComingSoon
 import { COMPETITION_PAGES_PUBLISHED, COMPETITION_SECTION_LABEL, type CompetitionPageKey } from './config/competitionPublication';
 import type { ReactElement } from 'react';
 
+/* D-18/D-20: public documents removed from the build (archived privately) and the Governance page that replaces each. */
+const RETIRED_DOCUMENTS: [string, string][] = [
+  ['/docs/WSC_Academic_Independence_Statement.pdf', '/governance/academic-independence'],
+  ['/docs/WSC_Conflict_of_Interest_Public_Statement.pdf', '/governance/conflict-of-interest'],
+  ['/docs/WSC_Data_Protection_Child_Safety_Statement.pdf', '/governance/data-protection-child-safety'],
+  ['/docs/WSC_Organizational_Structure_Governance.pdf', '/governance/organizational-structure'],
+  ['/docs/WSC_Institutional_Catalog.pdf', '/governance'],
+  ['/docs/WSC_Why_Fund_World_STEM_Cup.pdf', '/education-fund'],
+  ['/docs/governance/WSC_Academic_Independence_Statement.pdf', '/governance/academic-independence'],
+  ['/docs/governance/WSC_Conflict_of_Interest_Public_Statement.pdf', '/governance/conflict-of-interest'],
+  ['/docs/governance/WSC_Data_Protection_Child_Safety_Statement.pdf', '/governance/data-protection-child-safety'],
+];
+
 /* The original page when its flag is true; otherwise the neutral page, at the same URL. */
 function competitionPage(key: CompetitionPageKey, page: ReactElement) {
   return COMPETITION_PAGES_PUBLISHED[key] ? page : <CompetitionComingSoonPage section={COMPETITION_SECTION_LABEL[key]} />;
@@ -124,6 +137,9 @@ export default function AppRouter() {
                                                                                 <Route path="/governance/conflict-of-interest" element={<ConflictOfInterestPage />} />
                                                                                 <Route path="/governance/data-protection-child-safety" element={<DataProtectionChildSafetyPage />} />
                                                                                 <Route path="/governance/organizational-structure" element={<OrganizationalStructurePage />} />
+                                                                                {/* D-18/D-20: retired document addresses. The host serves index.html for any missing file, so without these a
+                                                                                    request for a removed PDF would show the homepage. Each one now opens the matching Governance page. */}
+                                                                                {RETIRED_DOCUMENTS.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
                                                                                 {/* Student Learning Routes */}
                                                                                 <Route path="/students/study-practice" element={<StudyPracticePage />} />
                                                                                 <Route path="/students/for-students" element={<ForStudentsPage />} />

@@ -28,7 +28,7 @@
    - $1,000,000 tile (PO wording approval): one sentence added, "It is a proposed target, not money already raised,
      committed or distributed." The amount, the existing clarification and the tile layout are unchanged.
    - CT-3 (final decision) the whole "Foundation documents" block is not shown: the Why Fund PDF still promises free
-     participation. The PDFs stay in public/docs, unchanged (SHOW_FOUNDATION_DOCUMENTS). With nothing to show, the
+     participation. D-20 (26 Dec): both PDFs are archived privately and removed from public/docs (SHOW_FOUNDATION_DOCUMENTS). With nothing to show, the
      right-hand column of Partner With Us is not rendered; the left column keeps its approved width.
    All imagery is line illustration drawn in code: no photographs, no emoji. */
 import { useEffect, useRef, useState } from 'react';
@@ -101,10 +101,11 @@ const AREAS: { id: string; icon: string; title: string; desc: string }[] = [
 ];
 
 const COMMIT: [string, string, string][] = [
-  ['Independent of funders', 'Donors and sponsors do not influence competition content, scoring, or outcomes.', 'Why Fund World STEM Cup'],
-  ['Program before administration', 'Clear separation between program services and administration.', 'Why Fund World STEM Cup'],
-  ['Restricted funds kept separate', 'Clear separation of restricted and unrestricted funds.', 'Institutional Catalog'],
-  ['Open to review', 'Standard nonprofit accounting practices and external review readiness.', 'Institutional Catalog'],
+  /* D-20: proposed principles, not established controls; the 2025 documents they were quoted from are archived. */
+  ['Independent of funders', 'Donors and sponsors are not to influence competition content, scoring or outcomes.', 'Proposed principle'],
+  ['Program before administration', 'Program services and administration are to be accounted for separately.', 'Proposed principle'],
+  ['Restricted funds kept separate', 'Restricted and unrestricted funds are to be kept separate.', 'Proposed principle'],
+  ['Open to review', 'Financial records are to be prepared so that they can be independently reviewed.', 'Proposed principle'],
 ];
 const PARTNERS: [string, string][] = [
   ['Foundations & Philanthropic Organizations', 'Support educational equity at scale. Fund infrastructure that enables fair access to STEM recognition for students regardless of language or geography.'],
@@ -112,8 +113,8 @@ const PARTNERS: [string, string][] = [
   ['Governments & Ministries of Education', 'Integrate World STEM Cup into national STEM strategies, while maintaining alignment with local curricula and standards.'],
   ['Corporate Partners', 'Align with a credible, academically governed educational initiative.'],
 ];
-/* Published Foundation documents (public/docs), in the demo's document order. The Institutional Catalog is listed
-   only once its inconsistencies are corrected (EF-L3). */
+/* Foundation documents, in the demo's document order. D-20: both 2025 PDFs are archived and removed from public/docs;
+   this list stays hidden (SHOW_FOUNDATION_DOCUMENTS = false) until approved replacements are published. */
 const DOCS: [string, string, string][] = ([
   ['WSC_Institutional_Catalog.pdf', 'Institutional Catalog', 'About the organization · PDF'],
   ['WSC_Why_Fund_World_STEM_Cup.pdf', 'Why Fund World STEM Cup', 'For funders · PDF'],
@@ -232,7 +233,7 @@ export default function EFV3Body() {
         <div className="ef-mis-grid"><div><Kicker n="01" label="Mission" /><h2 id="ef-mis-h">Our Mission</h2>
           <p className="ef-mis-p">The World STEM Cup Education Fund exists to ensure that every student, regardless of where they live or their family’s financial situation, has access to quality STEM education. We believe that the next great scientist, engineer, or innovator could come from anywhere — and we’re committed to making sure they have the opportunity to shine.</p></div>
           <figure className="ef-problem"><span className="ef-flabel">The challenge</span><blockquote>Millions of talented students are excluded from advanced academic opportunities due to language barriers, geographic limitations, and lack of fair assessment systems.</blockquote>
-            <figcaption>World STEM Cup Education Foundation, <cite>Why Fund World STEM Cup</cite></figcaption></figure></div>
+            <figcaption>World STEM Cup</figcaption></figure></div>
         <figure className="ef-quote"><blockquote>“Education is the most powerful weapon which you can use to change the world.”</blockquote><figcaption>Attributed to Nelson Mandela</figcaption></figure>
       </div></section>
 
@@ -279,8 +280,8 @@ export default function EFV3Body() {
             <h4 className="ef-ggroup">Education Fund <span>Direct support for students and schools</span></h4><ul className="ef-goal-list">
               <li><span className="ef-big ef-word">To be set</span><span className="ef-gl">fund budget</span><p>The Education Fund’s budget for direct student and school support has not been set. It is to come from a dedicated percentage of World STEM Cup revenue, once that percentage is decided.</p></li>
             </ul>
-            <h4 className="ef-ggroup">World STEM Cup Education Foundation <span>The organization as a whole</span></h4><ul className="ef-goal-list">
-              <li><span className="ef-big">$1,000,000</span><span className="ef-gl">a year</span><p>The Foundation’s annual institutional operating funding target: core personnel, academic governance, technology, facilities and compliance. It is an operating target for the Foundation, not the Education Fund’s budget. It is a proposed target, not money already raised, committed or distributed.</p><cite>Institutional Catalog</cite></li>
+            <h4 className="ef-ggroup">World STEM Cup <span>The organization as a whole</span></h4><ul className="ef-goal-list">
+              <li><span className="ef-big">$1,000,000</span><span className="ef-gl">a year</span><p>World STEM Cup’s annual institutional operating funding target: core personnel, academic governance, technology, facilities and compliance. It is an operating target for the organization as a whole, not the Education Fund’s budget. It is a proposed target, not money already raised, committed or distributed.</p><cite>World STEM Cup planning target</cite></li>
               <li><span className="ef-big">195</span><span className="ef-gl">countries</span><p>The long-term vision: students from every country able to take part.</p><cite>World STEM Cup vision</cite></li>
               {/* EF-W1: same policy as Parents & Schools (PS-N2); same layout as the "To be set" tile above. */}
               <li><span className="ef-big ef-word">Terms</span><span className="ef-gl">to be announced</span><p>Participation terms will be announced in the official competition rules.</p></li>
@@ -297,9 +298,9 @@ export default function EFV3Body() {
       {/* 6. Accountability */}
       <section className="ab-sec ef-commit" aria-labelledby="ef-com-h"><div className="wrap">
         <div className="ab-why-head"><div><span className="ab-kicker">Accountability</span><h2 id="ef-com-h">How support is governed</h2></div>
-          <p><OkTag t="Published policy" /><br />Commitments the Foundation has published for donors, sponsors and partners.</p></div>
+          <p><PendTag t="Proposed principles" /><br />Principles World STEM Cup proposes for donor, sponsor and partner support. They are not yet formally adopted.</p></div>
         <ul className="ef-commits">
-          {COMMIT.map((c, i) => <li key={c[0]}><span className="ef-cn">{'0' + (i + 1)}</span><h3>{c[0]}</h3><p>{'“' + c[1] + '”'}</p><cite>{c[2]}</cite></li>)}
+          {COMMIT.map((c, i) => <li key={c[0]}><span className="ef-cn">{'0' + (i + 1)}</span><h3>{c[0]}</h3><p>{c[1]}</p><cite>{c[2]}</cite></li>)}
         </ul>
       </div></section>
 
@@ -310,7 +311,7 @@ export default function EFV3Body() {
         <div className="ef-par-grid"><div><h3 className="ef-sub">Partnership opportunities</h3><ul className="ef-partners">
           {PARTNERS.map((p) => <li key={p[0]}><h4>{'For ' + p[0]}</h4><p>{p[1]}</p></li>)}
         </ul>
-          <p className="ef-principle"><b>Partnership principle.</b> All partnerships are structured to maintain academic independence, governance integrity, and alignment with the Foundation’s educational mission. <cite>Institutional Catalog</cite></p>
+          <p className="ef-principle"><b>Partnership principle.</b> All partnerships are structured to maintain academic independence, governance integrity, and alignment with World STEM Cup’s educational purposes. <cite>Proposed principle</cite></p>
           <p className="ef-schools">Schools taking part: see <Link to="/parents-schools">Parents &amp; Schools</Link>.</p></div>
           {(SHOW_FOUNDATION_DOCUMENTS || SHOW_SPONSORSHIP_TIERS || SHOW_SPONSORS_TIER_LINK) && <div>
             {SHOW_FOUNDATION_DOCUMENTS && <><h3 className="ef-sub">Foundation documents</h3>

@@ -32,11 +32,12 @@ const INTEGRITY = [
   ['Verified Results', 'Scores are planned to be verified before advancement to the next level.'],
 ];
 
+/* D-20: the 2026 governance PDFs are archived; until approved documents exist, these lead to the Governance pages. */
 const DOCS = [
-  ['WSC_Academic_Independence_Statement.pdf', 'Academic Independence Statement', 'Published statement · PDF'],
-  ['WSC_Data_Protection_Child_Safety_Statement.pdf', 'Data Protection & Child Safety Statement', 'Published statement · PDF'],
-  ['WSC_Conflict_of_Interest_Public_Statement.pdf', 'Conflict of Interest Public Statement', 'Published statement · PDF'],
-  ['WSC_Organizational_Structure_Governance.pdf', 'Organizational Structure & Governance', 'Published document · PDF'],
+  ['/governance/academic-independence', 'Academic Independence', 'Governance page'],
+  ['/governance/data-protection-child-safety', 'Data Protection & Child Safety', 'Governance page'],
+  ['/governance/conflict-of-interest', 'Conflict of Interest', 'Governance page'],
+  ['/governance/organizational-structure', 'Organizational Structure & Governance', 'Governance page'],
 ];
 
 type Resource = { id?: string; title: string; text: string; available: boolean; state: string; to?: string; action?: string };
@@ -240,13 +241,13 @@ export default function HomeBody({ registrationForm }: { registrationForm?: Reac
             </p>
           </div>
           <ul className="docs">
-            {DOCS.map(([file, title, meta]) => (
-              <li key={file}>
-                <a href={`/docs/${file}`} target="_blank" rel="noopener noreferrer">
-                  <span className="ic" aria-hidden="true">PDF</span>
+            {DOCS.map(([to, title, meta]) => (
+              <li key={to}>
+                <Link to={to}>
+                  <span className="ic" aria-hidden="true">PAGE</span>
                   <span><span className="t">{title}</span><span className="m">{meta}</span></span>
-                  <span className="go">Open <span className="sr-only">(PDF, opens in a new tab)</span></span>
-                </a>
+                  <span className="go">Read</span>
+                </Link>
               </li>
             ))}
           </ul>
