@@ -20,7 +20,8 @@ export default function SiteFooter() {
             </div>
           ))}
         </nav>
-        <div className="wsc-fbottom"><span>© 2025 World STEM Cup</span></div>
+        {/* G-5: the year follows the visitor's clock, so the notice never goes out of date. */}
+        <div className="wsc-fbottom"><span>© {new Date().getFullYear()} World STEM Cup</span></div>
       </div>
     </footer>
   );

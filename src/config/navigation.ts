@@ -78,7 +78,9 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
     title: 'Governance', links: [
       { label: 'Overview', href: '/governance' },
       { label: 'Academic Independence', href: '/governance/academic-independence' },
+      { label: 'Conflict of Interest', href: '/governance/conflict-of-interest' },
       { label: 'Data Protection & Child Safety', href: '/governance/data-protection-child-safety' },
+      { label: 'Organizational Structure', href: '/governance/organizational-structure' },
     ],
   },
   {
